@@ -1,4 +1,7 @@
 # Byte-compiled / optimized / DLL files
+# Private thesis reference; do not publish in this repository.
+Bachelor_Thesis_Sebastian_Kloubert.pdf
+
 __pycache__/
 *.py[codz]
 *$py.class

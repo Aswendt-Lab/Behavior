@@ -1,0 +1,43 @@
+{
+  "doi": "10.12751/g-node.eey1nz",
+  "license": "CC-BY-NC-4.0",
+  "shuffle": 7,
+  "iterations": 175000,
+  "changes": [
+    "config.yaml: project_path set to . and historical video_sets replaced by {} for analysis of new videos.",
+    "train/test pose_cfg.yaml: init_weights points to the included checkpoint; train project_path set to .; other settings preserved.",
+    "Only the 175000 checkpoint data and index are included; other checkpoints, training data, and videos are omitted."
+  ],
+  "files": [
+    {
+      "path": "config.yaml",
+      "source": "https://gin.g-node.org/skloubert/Automated_Rotating_Beam_Analysis/raw/master/Networks/RotatingBeam3.1-Sebastian_Kloubert-2020-07-12/config.yaml",
+      "bytes": 2686,
+      "sha256": "d7a2350364cbd6126d0648340144f0a53acb6fa4ba51600ed726f1bbbb32f713"
+    },
+    {
+      "path": "dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/pose_cfg.yaml",
+      "source": "https://gin.g-node.org/skloubert/Automated_Rotating_Beam_Analysis/raw/master/Networks/RotatingBeam3.1-Sebastian_Kloubert-2020-07-12/dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/pose_cfg.yaml",
+      "bytes": 1491,
+      "sha256": "1ef4aa4cffcbf31886a0f644e743830d4486665332739c8712f589c60c0085c7"
+    },
+    {
+      "path": "dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/test/pose_cfg.yaml",
+      "source": "https://gin.g-node.org/skloubert/Automated_Rotating_Beam_Analysis/raw/master/Networks/RotatingBeam3.1-Sebastian_Kloubert-2020-07-12/dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/test/pose_cfg.yaml",
+      "bytes": 770,
+      "sha256": "6aa4768af14ad8664d50a951303fdabbe68e0b890c4fb9d198019d2e4e72f9a3"
+    },
+    {
+      "path": "dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/snapshot-175000.index",
+      "source": "https://gin.g-node.org/skloubert/Automated_Rotating_Beam_Analysis/raw/master/Networks/RotatingBeam3.1-Sebastian_Kloubert-2020-07-12/dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/snapshot-175000.index",
+      "bytes": 11447,
+      "sha256": "9988d47742b146d7627a9a25e37c4f34e0be883516d76ffd064216521b4650e6"
+    },
+    {
+      "path": "dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/snapshot-175000.data-00000-of-00001",
+      "source": "https://gin.g-node.org/skloubert/Automated_Rotating_Beam_Analysis/raw/master/Networks/RotatingBeam3.1-Sebastian_Kloubert-2020-07-12/dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/snapshot-175000.data-00000-of-00001",
+      "bytes": 98447332,
+      "sha256": "65306a868e2a34e846ba9d435a034b3efa73360eb5b2b91b22192340c0396f94"
+    }
+  ]
+}

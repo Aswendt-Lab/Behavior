@@ -1,0 +1,160 @@
+    # Project definitions (do not edit)
+Task: RotatingBeam3.1
+scorer: Sebastian_Kloubert
+date: Jul12
+multianimalproject: false
+
+    # Project path (change when moving around)
+project_path: .
+
+    # Annotation data set configuration (and individual video cropping parameters)
+video_sets: {}
+bodyparts:
+- snout
+- neck
+- upper_back
+- middle_back
+- tailbase
+- shoulder_right
+- elbow_right
+- wrist_right
+- forepaw_right
+- forepaw_left
+- hip_right
+- knee_right
+- ankle_right
+- hindpaw_right
+- hindpaw_left
+- beam_left_top
+- beam_left_bottom
+- beam_right_top
+- beam_right_bottom
+start: 0
+stop: 1
+numframes2pick: 150
+
+    # Plotting configuration
+skeleton:
+- - shoulder_right
+  - forepaw_left
+- - neck
+  - middle_back
+- - hip_right
+  - knee_right
+- - shoulder_right
+  - elbow_right
+- - upper_back
+  - forepaw_right
+- - middle_back
+  - knee_right
+- - tailbase
+  - ankle_right
+- - neck
+  - elbow_right
+- - middle_back
+  - wrist_right
+- - upper_back
+  - shoulder_right
+- - snout
+  - middle_back
+- - upper_back
+  - tailbase
+- - middle_back
+  - hindpaw_left
+- - shoulder_right
+  - forepaw_right
+- - neck
+  - upper_back
+- - elbow_right
+  - wrist_right
+- - ankle_right
+  - hindpaw_right
+- - middle_back
+  - hip_right
+- - neck
+  - hindpaw_left
+- - hip_right
+  - ankle_right
+- - tailbase
+  - hindpaw_right
+- - neck
+  - shoulder_right
+- - middle_back
+  - elbow_right
+- - middle_back
+  - tailbase
+- - knee_right
+  - hindpaw_right
+- - tailbase
+  - hip_right
+- - upper_back
+  - elbow_right
+- - tailbase
+  - shoulder_right
+- - hip_right
+  - hindpaw_right
+- - neck
+  - tailbase
+- - middle_back
+  - forepaw_left
+- - upper_back
+  - middle_back
+- - snout
+  - shoulder_right
+- - knee_right
+  - ankle_right
+- - tailbase
+  - knee_right
+- - middle_back
+  - shoulder_right
+- - snout
+  - neck
+- - upper_back
+  - wrist_right
+- - middle_back
+  - ankle_right
+- - elbow_right
+  - forepaw_right
+- - shoulder_right
+  - wrist_right
+- - shoulder_right
+  - hindpaw_left
+- - neck
+  - forepaw_right
+- - hip_right
+  - hindpaw_left
+- - neck
+  - wrist_right
+- - wrist_right
+  - forepaw_right
+- - snout
+  - upper_back
+skeleton_color: white
+pcutoff: 0.6
+dotsize: 3
+alphavalue: 0.7
+colormap: plasma
+
+    # Training,Evaluation and Analysis configuration
+TrainingFraction:
+- 0.95
+iteration: 0
+default_net_type: resnet_50
+default_augmenter: default
+snapshotindex: -1
+batch_size: 8
+
+    # Cropping Parameters (for analysis and outlier frame detection)
+cropping: false
+croppedtraining: false
+    #if cropping is true for analysis, then set the values here:
+x1: 0
+x2: 640
+y1: 277
+y2: 624
+
+    # Refinement configuration (parameters from annotation dataset configuration also relevant in this stage)
+corner2move2:
+- 50
+- 50
+move2corner: true

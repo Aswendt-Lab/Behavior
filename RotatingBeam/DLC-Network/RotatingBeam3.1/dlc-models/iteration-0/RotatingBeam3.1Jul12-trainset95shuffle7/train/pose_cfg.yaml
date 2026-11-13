@@ -1,0 +1,82 @@
+all_joints:
+- - 0
+- - 1
+- - 2
+- - 3
+- - 4
+- - 5
+- - 6
+- - 7
+- - 8
+- - 9
+- - 10
+- - 11
+- - 12
+- - 13
+- - 14
+- - 15
+- - 16
+- - 17
+- - 18
+all_joints_names:
+- snout
+- neck
+- upper_back
+- middle_back
+- tailbase
+- shoulder_right
+- elbow_right
+- wrist_right
+- forepaw_right
+- forepaw_left
+- hip_right
+- knee_right
+- ankle_right
+- hindpaw_right
+- hindpaw_left
+- beam_left_top
+- beam_left_bottom
+- beam_right_top
+- beam_right_bottom
+batch_size: 1
+bottomheight: 400
+crop: true
+cropratio: 0.4
+dataset: training-datasets/iteration-0/UnaugmentedDataSet_RotatingBeam3.1Jul12/RotatingBeam3.1_Sebastian_Kloubert95shuffle7.mat
+dataset_type: imgaug
+display_iters: 1000
+global_scale: 0.8
+init_weights: dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/snapshot-175000
+intermediate_supervision: false
+intermediate_supervision_layer: 12
+leftwidth: 400
+location_refinement: true
+locref_huber_loss: true
+locref_loss_weight: 0.05
+locref_stdev: 7.2801
+max_input_size: 1500
+metadataset: training-datasets/iteration-0/UnaugmentedDataSet_RotatingBeam3.1Jul12/Documentation_data-RotatingBeam3.1_95shuffle7.pickle
+min_input_size: 64
+minsize: 100
+mirror: false
+multi_step:
+- - 0.005
+  - 10000
+- - 0.02
+  - 430000
+- - 0.002
+  - 730000
+- - 0.001
+  - 1030000
+net_type: resnet_50
+num_joints: 19
+pairwise_huber_loss: false
+pairwise_predict: false
+partaffinityfield_predict: false
+pos_dist_thresh: 17
+project_path: .
+rightwidth: 400
+save_iters: 50000
+scale_jitter_lo: 0.5
+scale_jitter_up: 1.25
+topheight: 400
