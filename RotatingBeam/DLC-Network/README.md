@@ -8,6 +8,26 @@ This folder documents the DeepLabCut (DLC) network developed for mouse rotating 
 
 Follow the [illustrated how-to](HOWTO.md) to prepare and crop videos, load the project, export predictions, inspect labeled videos, and prepare the R analysis. The guide uses the local model's shuffle 7 and includes the SOP's GUI screenshots.
 
+## Software environments
+
+The original TensorFlow checkpoint and the new Apple Silicon PyTorch workflow use different environments and shuffles. The environment exports document their software; they do not convert model weights between backends.
+
+| Environment file | Purpose and limitations |
+| --- | --- |
+| [DLC-RB-refined.yml](DLC-RB-refined.yml) | Intel Mac environment supplied as used for training and evaluation of the refined network. Records Python 3.10 and PyTables 3.8.0, but omits DLC, TensorFlow, and pip-installed dependencies. This is a partial specification, distinct from the historical thesis environment below. |
+| [DLC-RB-AppleSilicon-M1.yml](DLC-RB-AppleSilicon-M1.yml) | Full user-supplied export of the new M1 environment, used for PyTorch training and inference. Includes macOS-specific dependencies; intended for Apple Silicon reconstruction rather than installation unchanged on Linux/Windows. |
+| [DLC-RB-AppleSilicon-M1-history.yml](DLC-RB-AppleSilicon-M1-history.yml) | Explicitly requested Conda dependencies from the M1 environment. Useful as a minimal starting point, but omits pip-installed DLC and PyTorch. |
+
+These three user-supplied files are preserved unchanged, including their original `prefix:` entries. Remove `prefix:` before sharing a modified copy, or override the environment name when recreating an export:
+
+```bash
+conda env create -n rb-apple-silicon -f RotatingBeam/DLC-Network/DLC-RB-AppleSilicon-M1.yml
+```
+
+The M1 installation reports DLC 3.0.0rc6, PyTorch 2.6.0, and torchvision 0.21.0. DLC was installed from a specific Git commit, which the raw version-only export does not preserve. See [environment exports and portability instructions](environments/README.md) for a prefix-free snapshot preserving that commit and a minimal PyTorch recipe for other platforms. Fresh installation of these recipes has not been validated; successful M1 execution does not establish CUDA or Windows compatibility.
+
+The [migration guide](migration/README.md) describes reusing labeled images to train a new PyTorch model. That working copy uses shuffle **1**; shuffle **90** is only a smoke test. The original TensorFlow checkpoint below uses shuffle **7**. The replacement remains under validation and should not be assumed equivalent to the original model.
+
 ## Open the network in DeepLabCut
 
 The [local RotatingBeam3.1 project](RotatingBeam3.1/README.md) contains the configuration and trained ResNet-50 checkpoint for analysis of new videos. Open [config.yaml](RotatingBeam3.1/config.yaml) as an existing project in a TensorFlow-based DeepLabCut 2.x environment and select **shuffle 7**, training fraction **0.95**. The included checkpoint is **175,000 iterations**; `snapshotindex: -1` selects it.

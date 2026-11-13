@@ -39,6 +39,10 @@ A [local RotatingBeam3.1 inference project](RotatingBeam/DLC-Network/RotatingBea
 
 The complete original Rotating Beam projects, recordings, manual scores, and analysis results are available in the [GIN archive, DOI: 10.12751/g-node.eey1nz](https://doi.gin.g-node.org/10.12751/g-node.eey1nz/). The [network README](RotatingBeam/DLC-Network/README.md) provides direct project links, training details, and validation results.
 
+## Software environments
+
+The [Rotating Beam environment guide](RotatingBeam/DLC-Network/README.md#software-environments) distinguishes the original Intel Mac environment from the new Apple Silicon (M1) exports. It also links to a minimal PyTorch recipe for other platforms. The new PyTorch model is being validated separately from the original TensorFlow checkpoint.
+
 ## License and citation
 
 The repository's [Apache-2.0 license](LICENSE) applies to original contributions. Material from the GIN archive retains its [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/), including the [local network files](RotatingBeam/DLC-Network/RotatingBeam3.1/LICENSE) and [reproduced figures](RotatingBeam/DLC-Network/images/README.md).

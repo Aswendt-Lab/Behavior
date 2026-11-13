@@ -1,0 +1,13 @@
+name: DEEPLABCUT
+channels:
+  - defaults
+dependencies:
+  - ffmpeg
+  - ipython
+  - jupyter
+  - nb_conda
+  - notebook[version='<7.0.0']
+  - pip
+  - pytables==3.8.0
+  - python=3.10
+prefix: /Volumes/AG_Aswendt_Share/Scratch/Shared_Software/anaconda3/envs/DEEPLABCUT

@@ -1,0 +1,10 @@
+# Minimal PyTorch migration recipe; not a validated cross-platform lock file.
+name: rb-portable
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - git
+  - ffmpeg
+  - pytables=3.8.0

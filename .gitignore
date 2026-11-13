@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local migration working copies (images, videos, generated models).
+/local-projects/
+
+# macOS Finder metadata.
+.DS_Store
