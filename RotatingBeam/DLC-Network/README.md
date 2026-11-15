@@ -4,13 +4,32 @@
 
 This folder documents the DeepLabCut (DLC) network developed for mouse rotating beam videos in Sebastian Bernhard Kloubert's bachelor thesis [1].
 
+## GPU inference with the original weights
+
+The [bundled GPU model](RotatingBeam3.1-GPU/README.md) contains the validated `snapshot-175000.pt`, provenance, checksums, and license. Use the [weight-preserving GPU runtime](legacy_gpu/README.md) to run the original trained model on Apple Silicon without retraining. It maps all 269 TensorFlow tensors into a matching PyTorch graph, preserving the original BatchNorm, padding, dilation, pose heads, and decoder. On the 312-frame reference video, MPS completed in **23.35 seconds (13.36 fps)** versus 128.15 seconds for TensorFlow CPU. Maximum coordinate disagreement was **0.000073 pixels**, with beam median likelihoods above 0.9999. See [validation details](legacy_gpu/VALIDATION.md).
+
+The runtime also provides an explicit CUDA path; NVIDIA validation is pending. This inference artifact is separate from the newly trained `RotatingBeamPortable` project, whose epoch-130 results did not reproduce the original model's tracking quality. GPU conversion here preserves trained weights; it does not train that replacement estimator. Follow the runtime's command-line instructions rather than selecting the replacement in the DLC GUI.
+
+From the repository root, on the current M1:
+
+```bash
+conda activate DEEPLABCUT
+python RotatingBeam/DLC-Network/legacy_gpu/infer.py \
+  --weights RotatingBeam/DLC-Network/RotatingBeam3.1-GPU/snapshot-175000.pt \
+  --video "/absolute/path/to/beam_video.mp4" \
+  --output local-projects/beam-gpu-results \
+  --device mps --batch-size 8 --labeled-video
+```
+
+Choose a new output directory for every run. This writes CSV, HDF5, a labeled video, and a provenance/timing report. No conversion, retraining, or `config.yaml` edit is required. See the [complete instructions](legacy_gpu/README.md) for fresh environments, multiple videos, CUDA, and validation. The weights retain [CC BY-NC 4.0](RotatingBeam3.1-GPU/LICENSE).
+
 ## Video analysis how-to
 
-Follow the [illustrated how-to](HOWTO.md) to prepare and crop videos, load the project, export predictions, inspect labeled videos, and prepare the R analysis. The guide uses the local model's shuffle 7 and includes the SOP's GUI screenshots.
+For Apple GPU analysis, use the command above. For the original TensorFlow GUI workflow, follow the [illustrated how-to](HOWTO.md) to prepare and crop videos, load the project, export predictions, inspect labeled videos, and prepare the R analysis. The guide uses the local model's shuffle 7 and includes the SOP's GUI screenshots.
 
 ## Software environments
 
-The original TensorFlow checkpoint and the new Apple Silicon PyTorch workflow use different environments and shuffles. The environment exports document their software; they do not convert model weights between backends.
+The original TensorFlow model and its faithful GPU conversion both retain shuffle **7**. The experimental retraining uses shuffle **1**. These workflows use different software stacks. The environment exports document their software; they do not convert model weights between backends.
 
 | Environment file | Purpose and limitations |
 | --- | --- |
@@ -56,7 +75,7 @@ deeplabcut.analyze_videos(
 
 The historical environment used DLC 2.2b7 and TensorFlow 1.13.1. Use the TensorFlow backend; these weights are not a native DLC 3 PyTorch model. Video paths and crop coordinates must match the new recordings. The original project's global `cropping: false`, `pcutoff: 0.6`, and pose settings are preserved; the R post-processing cutoff remains 0.9.
 
-File layout, sizes, and checksums have been checked. Inference has not been run in this repository's development environment.
+File layout, sizes, and checksums have been checked. The unchanged original checkpoint has also been run on Apple Silicon using TensorFlow 2.12 CPU inference and DLC 3.0.0rc6. On the supplied 312-frame reference video, 3,804 landmark/frame pairs with likelihood at least 0.9 in both runs had median disagreement of 0.30 pixels (95th percentile 1.50 pixels) against the historical output. All four beam landmarks had median likelihood above 0.9999. This establishes a faithful baseline on that recording, not general accuracy or GPU validation. See the [legacy inference setup](migration/README.md#preserve-the-original-tensorflow-model).
 
 ### Original projects and supporting data
 

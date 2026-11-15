@@ -4,11 +4,49 @@
 
 The supplied Intel Mac environment is recorded as the environment used for training and evaluation. Its YAML omits pip-installed packages, including DLC and TensorFlow, so it is not a complete lock file. Keep it as provenance rather than using its old `prefix` on a new machine.
 
-## Two supported migration goals
+## Preserve inference or train a new model
 
-For the existing 175,000-iteration predictions, keep the TensorFlow checkpoint and use a compatible TensorFlow-enabled DLC installation. The repository's [inference subset](../RotatingBeam3.1/README.md) preserves those weights. Establish a short-video baseline before attempting GPU acceleration; CPU inference is a useful fallback. Installation and checkpoint restoration remain unverified here.
+For the existing 175,000-iteration model, preserve the trained weights. The [weight-preserving GPU runtime](../legacy_gpu/README.md) maps the original TensorFlow tensors into a matching PyTorch inference graph without training. **This is now the preferred Apple GPU migration route.** Full-video MPS predictions passed the numerical gate against TensorFlow CPU, at approximately 5.5× its speed on the tested recording. An explicit CUDA path is provided but has not been tested on the planned NVIDIA server. The repository's [original inference subset](../RotatingBeam3.1/README.md) remains the checkpoint source.
 
-For future training and inference across Apple Silicon, Linux, and Windows, use DLC 3's PyTorch backend. This reuses the manually annotated images but trains a **new model**, rather than converting the TensorFlow checkpoint. Old validation results do not establish the new model's accuracy. DLC documents existing-label reuse and engine switching in its [PyTorch guide](https://deeplabcut.github.io/DeepLabCut/docs/pytorch/user_guide.html).
+For experiments deliberately training a different model, DLC 3's PyTorch backend can reuse the manually annotated images. Those steps are retained below for reproducibility, but they train a **new estimator** rather than converting the TensorFlow checkpoint and are not required for GPU deployment of the original model. The new epoch-130 estimator failed the supplied external-video comparison. Old validation results do not establish a new model's accuracy. DLC documents existing-label reuse in its [PyTorch guide](https://deeplabcut.github.io/DeepLabCut/docs/pytorch/user_guide.html).
+
+## Preserve the original TensorFlow model
+
+Verified runtime: the existing native ARM64 `DEEPLABCUT` environment, DLC 3.0.0rc6 and tensorflow-macos 2.12.0, with CPU inference. Model data/index files remain byte-identical to the included original checkpoint. No retraining or PyTorch conversion was used.
+
+Use a separate copy of `RotatingBeam3.1`, keep its task/model folder names, and set `project_path` to that copy's absolute path. Set `engine: tensorflow` in its master `config.yaml`. DLC 3.0rc6 additionally requires this file at `training-datasets/iteration-0/UnaugmentedDataSet_RotatingBeam3.1Jul12/metadata.yaml` in the working copy:
+
+```yaml
+shuffles:
+  RotatingBeam3.1Jul12-trainset95shuffle7:
+    train_fraction: 0.95
+    index: 7
+    split: 1
+    engine: tensorflow
+```
+
+This registers the existing inference shuffle; it does not fabricate training labels or make the inference-only subset trainable. The legacy test/train pose settings and original 175000 data/index checkpoint remain required. This metadata requirement is specific to the tested DLC 3 runtime; the older DLC 2 workflow differs.
+
+CPU inference in the tested environment can be called directly:
+
+```python
+import tensorflow as tf
+tf.config.set_visible_devices([], "GPU")
+tf.compat.v1.disable_eager_execution()
+from deeplabcut.pose_estimation_tensorflow.predict_videos import analyze_videos
+
+analyze_videos(
+    "/absolute/path/to/working-copy/config.yaml",
+    ["/absolute/path/to/video.mp4"],
+    shuffle=7, trainingsetindex=0, batchsize=1,
+    save_as_csv=True, TFGPUinference=False, use_openvino=None,
+    destfolder="/absolute/path/to/results",
+)
+```
+
+Full-video check: 312 frames of the supplied `PB_T2_8_1_BL_rotatingbeam_1` recording were analyzed on CPU. Against the historical MacPro output, 3,804 joint landmark/frame observations accepted at likelihood 0.9 in both runs had median positional disagreement **0.30 pixels**, and 95th percentile **1.50 pixels**. Each beam landmark's median confidence exceeded **0.9999**. The working copy and outputs are under ignored `local-projects/original-tf-baseline`, with comparison details in `full-video-comparison.json`.
+
+The replacement PyTorch epoch-130 model had median beam confidences of approximately 0.15–0.25 on this recording, with no beam points reaching 0.6. It is not a validated substitute. Its GroupNorm backbone and 448×448 training crops differ from the original workflow; the cause of the generalization failure has not been isolated. CPU timing on this recording was roughly 2–3 frames/second. The separate [faithful GPU port](../legacy_gpu/README.md) now preserves this baseline on MPS at 13.36 frames/second; its CUDA validation is pending.
 
 ## Prepare a working copy
 

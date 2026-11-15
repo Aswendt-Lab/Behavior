@@ -4,6 +4,8 @@
 
 Use the trained network to export body-part coordinates and create labeled videos for quality control. This procedure assumes a working TensorFlow-based DeepLabCut 2.x environment. The SOP illustrations show DLC 2.2.3; tab names may vary between versions.
 
+For Apple Silicon, use the [bundled GPU model and command-line instructions](RotatingBeam3.1-GPU/README.md). Prepare videos as in step 1, then use that runner for inference and labeled-video creation. The GUI steps below describe the original TensorFlow workflow.
+
 ## 1. Prepare the videos
 
 Keep the original recordings and save prepared videos in a separate analysis directory with enough space for predictions and labeled video copies. Use stable filenames that identify the animal, session, and trial.

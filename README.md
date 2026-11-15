@@ -37,15 +37,17 @@ Each assay contains folders for its DeepLabCut network (`DLC-Network`), supporti
 
 A [local RotatingBeam3.1 inference project](RotatingBeam/DLC-Network/RotatingBeam3.1/README.md) includes the DLC configuration and 175,000-iteration checkpoint (shuffle 7; 93.9 MiB of inference files). See [opening and analysis instructions](RotatingBeam/DLC-Network/README.md#open-the-network-in-deeplabcut).
 
+The [converted GPU checkpoint](RotatingBeam/DLC-Network/RotatingBeam3.1-GPU/README.md) is included with checksums, provenance, and usage instructions. For Apple GPU inference, the [weight-preserving GPU runtime](RotatingBeam/DLC-Network/legacy_gpu/README.md) runs the original network without retraining. Its MPS output passed full-video numerical comparison against TensorFlow CPU at approximately 5.5× the measured speed. A CUDA path is included, with NVIDIA validation pending.
+
 The complete original Rotating Beam projects, recordings, manual scores, and analysis results are available in the [GIN archive, DOI: 10.12751/g-node.eey1nz](https://doi.gin.g-node.org/10.12751/g-node.eey1nz/). The [network README](RotatingBeam/DLC-Network/README.md) provides direct project links, training details, and validation results.
 
 ## Software environments
 
-The [Rotating Beam environment guide](RotatingBeam/DLC-Network/README.md#software-environments) distinguishes the original Intel Mac environment from the new Apple Silicon (M1) exports. It also links to a minimal PyTorch recipe for other platforms. The new PyTorch model is being validated separately from the original TensorFlow checkpoint.
+The [Rotating Beam environment guide](RotatingBeam/DLC-Network/README.md#software-environments) distinguishes the original Intel Mac environment from the new Apple Silicon (M1) exports. It also links to a minimal PyTorch recipe for other platforms. The bundled conversion of the original weights is validated on M1; NVIDIA validation is pending. Experimental PyTorch retraining is documented separately.
 
 ## License and citation
 
-The repository's [Apache-2.0 license](LICENSE) applies to original contributions. Material from the GIN archive retains its [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/), including the [local network files](RotatingBeam/DLC-Network/RotatingBeam3.1/LICENSE) and [reproduced figures](RotatingBeam/DLC-Network/images/README.md).
+The repository's [Apache-2.0 license](LICENSE) applies to original contributions except where a folder states otherwise. The 2020 GIN archive material retains its [CC BY-NC 4.0 license](https://creativecommons.org/licenses/by-nc/4.0/), including the [local network files](RotatingBeam/DLC-Network/RotatingBeam3.1/LICENSE) and [reproduced figures](RotatingBeam/DLC-Network/images/README.md). Transformed original weights retain that license. The [faithful GPU runtime](RotatingBeam/DLC-Network/legacy_gpu/NOTICE.md) uses LGPL v3 for its implementation, with TF-Slim attribution. Attribution and license terms are included in each folder.
 
 Kloubert S, Aswendt M, Wieters F (2020). *Automated movement analysis of mouse beam walking using neural networks*. G-Node. [10.12751/g-node.eey1nz](https://doi.gin.g-node.org/10.12751/g-node.eey1nz/).
 

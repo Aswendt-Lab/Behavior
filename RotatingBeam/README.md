@@ -11,3 +11,5 @@ DeepLabCut pose estimation and R-based analysis of mouse traversal timing, speed
 | [Kinematics](Kinematics/README.md) | Behavioral and kinematic analysis pipelines |
 
 See the [illustrated video-analysis how-to](DLC-Network/HOWTO.md) for cropping, DLC inference, CSV export, and labeled-video quality control.
+
+For Apple GPU inference, use the [bundled RotatingBeam3.1 GPU model](DLC-Network/RotatingBeam3.1-GPU/README.md) and its command-line instructions. It preserves the original trained weights without retraining; CUDA validation is pending.
