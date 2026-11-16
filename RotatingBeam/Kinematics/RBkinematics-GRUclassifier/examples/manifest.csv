@@ -1,0 +1,7 @@
+video_id,dlc_file,fps,animal_id,group,timepoint,split
+control_train,tracking/control_train.csv,30,control_mouse_01,control,baseline,train
+affected_train,tracking/affected_train.csv,30,affected_mouse_01,affected,baseline,train
+control_validation,tracking/control_validation.csv,30,control_mouse_02,control,baseline,validation
+affected_validation,tracking/affected_validation.csv,30,affected_mouse_02,affected,baseline,validation
+control_test,tracking/control_test.csv,30,control_mouse_03,control,baseline,test
+affected_test,tracking/affected_test.csv,30,affected_mouse_03,affected,baseline,test

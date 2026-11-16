@@ -1,0 +1,42 @@
+# PCAstats source review and outstanding reuse work
+
+Reviewed 16 November 2026. Source: [Aswendt-Lab/Behavioural_analysis](https://github.com/Aswendt-Lab/Behavioural_analysis), commit `9bc7ae76faffccf11448aef140a43ca6b5761f27` (3 May 2026). Source was inspected using the existing GitHub SSH access after anonymous HTTPS access failed. This review originally covered the full upstream repository. Only its ten rotating-beam Python scripts, README and license were subsequently imported here, unchanged. The imported-component checks are in [SMOKE_CHECKS.json](SMOKE_CHECKS.json) and [CLI_CHECKS.json](CLI_CHECKS.json). No upstream study datasets or generated outputs were imported.
+
+## Integration value
+
+The source contains a newer rotating-beam workflow with feature extraction, paired baseline/early-stroke comparisons, late-timepoint group statistics, FDR correction, PCA, L1 feature selection and diagnostic plots. Its extractor uses the same 19 landmarks as the current RotatingBeamGPU network. This is analysis of exported pose tables, not another trained DLC network.
+
+The older `scripts/` workflow handles combined rotating-beam/cylinder/grid-walk scores, Ninox exports, normalization, longitudinal/recovery clustering, MRI-region association, and Prism plots. These are shared downstream analyses and should not be represented as new CylinderTest/GridWalkTest pose networks or validated kinematics pipelines.
+
+## Findings before reusable integration
+
+| Finding | Evidence | Required adaptation |
+| --- | --- | --- |
+| Study-specific metadata contract | `rotating_beam_FeatureExtraction.py:202–224,1458–1466`: day/mouse/trial/FPS must be encoded as `12_617_4_60.0_crop...`; only `sham_stroke` and `tDCS_stroke` folders are collected. All eight actual supplied original video names are rejected. | Reuse the recording manifest for explicit animal/day/group/trial/FPS metadata. Avoid renaming real recordings or inferring experimental classes from filenames. |
+| Inputs are compatible at the landmark level | The upstream loader successfully reads all eight published shuffle-9 CSVs, with 57 named x/y/likelihood columns and all 3453 frames. | Add HDF5 and existing manifest support; preserve scorer-independent named-column loading and strict frame validation. Loading success alone does not validate extracted features. |
+| Confirmed gap-limit behavior | `rotating_beam_FeatureExtraction.py:369–377`: `interpolate(limit=5, limit_direction="both")` completely fills a synthetic ten-frame missing segment. Tested directly against the unmodified function. | Define the allowed *total gap length* explicitly, preferably in seconds; leave longer gaps missing and flag affected features. A bidirectional per-side limit is not a five-frame total-gap limit. |
+| Longer gaps may still influence cycles | `rotating_beam_FeatureExtraction.py:607–635`: cycle preprocessing forward-fills arbitrarily long missing intervals before dense interpolation. Smoothing also temporarily fills gaps before restoring its missing mask. | Segment cycle detection at long gaps and quantify coverage. This matters for the known lower paw confidence of shuffle 9. |
+| Apparatus and frame-based defaults | Constants at lines 44–65 include 1080 image height, 120-cm beam, 115-cm finish, interpolation/stance/smoothing windows in frames and fixed event thresholds. Beam length alone is exposed by the extractor CLI. | Make apparatus, direction, event and timing settings explicit and recorded. Image-height inversion can cancel under relative calibration; do not assume that constant alone proves wrong coordinates. Validate on actual cropped geometry and FPS. |
+| Cohort-specific statistical choices | Defaults and scripts refer to sham/tDCS, day 0/2 and pooled day 12/13. One PCA script intentionally replaces a specified mouse/feature with its group's median. | Make comparisons and day pooling declarative. Keep targeted imputation as an explicitly labeled sensitivity analysis, not default preprocessing. Retain exclusions and changes in an audit table. |
+| Feature-selection leakage risk | `l1_logistic_feature_selection.py:395–445` selects features using an external outcome-statistics CSV before outer CV. If those statistics use the same animals later scored in outer test folds, the outcome-dependent selection has seen test data. Imputation/scaling precede `LogisticRegressionCV` inside the outer-fold pipeline, so inner tuning does not refit them separately per inner split. | Perform outcome-dependent selection and transformations within appropriate training folds, or use truly independent selection data; preserve animal-level partitions and an independent final evaluation. This is a conditional design risk, not a claim of measured performance bias. |
+| Uncalibrated composite score | `rotating_beam_FeatureExtraction.py:1344–1355` averages crossing seconds, slip rate, asymmetry, trunk slope and paw variation without common scaling. | Keep component features and label the composite exploratory; define normalization, direction and validation before treating it as a transferable score. |
+| OS/study assumptions in older scripts | Examples: `scripts/subject_and_time_parsers.py:13`, `stroke_region_information_getter.py:5,49`, `run_prism_script.py:3–4`, and the R statistics script contain Windows paths. Other scripts execute file reads/writes at module scope and use fixed input columns, subject lists and timepoint mappings. | Add CLI/configuration, import-safe entry points, schema checks and explicit cohort manifests. Keep optional GraphPad/MRI/R dependencies out of core feature extraction. |
+| Reproducibility and license boundaries | Root `LICENSE` is GPL v3. No pinned lightweight analysis environment or dedicated automated test suite was found. The Dockerfile installs a broad, unpinned historical stack. The extractor credits Franziska Ziolkowski and Motahare Mousavi, while the existing thesis adaptation carries its separate CC BY-NC-SA provenance. | Preserve upstream GPL license, author credits and pinned commit in its own component; check derivation/license provenance before mixing implementations. Add an analysis-specific environment and tests. Do not apply Behavior's top-level Apache license to imported source. |
+
+## Recommended placement and order
+
+1. Integrate the newer code as a separately named `RotatingBeam/Kinematics/RBkinematics-PCAstats/` component with GPL license, source manifest and documented methods. Keep the thesis-based `rbkinematics` implementation distinguishable: similarly named features can have different definitions or gap handling.
+2. Connect it to the existing recording manifest and published eight-video examples. Fix missing-gap handling and expose configuration before presenting it as reusable. Record deliberate changes from upstream; compare features and event windows on known examples, then use manually reviewed data for accuracy validation.
+3. Add paired/group statistics, PCA and feature selection only after their input schema and training/evaluation splits are explicit. Separate exploratory cohort analysis from predictive validation.
+4. Put the older multi-assay code in a shared `Analysis/` component rather than duplicating it under each assay. Port only documented workflows needed for reuse; keep the large historical `input/` and `output/` study artifacts upstream unless selected as intentional examples with their provenance.
+
+## Upstream review checks (before local import)
+
+- Parsed all **49 Python source files** successfully; syntax parsing is not a dependency or execution test.
+- Imported the feature extractor using the existing analysis-capable Python environment.
+- Loaded all eight published shuffle-9 CSVs: **3453 frames**, 57 coordinate/likelihood columns each.
+- Verified that the extractor rejects all eight original recording-name patterns.
+- Reproduced complete filling of a ten-frame missing interval despite the declared five-frame interpolation setting.
+- Read the main extraction, statistics/selection and targeted-imputation paths, older platform-specific scripts, documentation and license.
+
+Full feature extraction, statistical results, clustering, MRI integration, classifiers and the upstream Docker environment were **not validated** by this review. The local integration retains the reviewed executable source unchanged; see [VALIDATION.md](VALIDATION.md) for the subsequent import checks. No full cohort analysis was run.

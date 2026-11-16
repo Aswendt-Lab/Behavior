@@ -1,0 +1,8 @@
+# Proposed lightweight analysis dependencies, not an upstream lockfile.
+# Python >=3.10. CLI/import checks use the existing ARM environment.
+numpy>=1.23.5,<2
+pandas>=2.0,<3
+scipy>=1.10,<2
+scikit-learn>=1.2,<2
+statsmodels>=0.14,<0.15
+matplotlib>=3.7,<4

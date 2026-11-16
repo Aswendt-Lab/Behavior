@@ -1,0 +1,8 @@
+# Python >=3.10. Tested locally with the existing Apple Silicon DLC environment.
+numpy>=1.23.5,<2
+pandas>=2.0,<3
+scipy>=1.10,<2
+scikit-learn>=1.2,<2
+tables>=3.8,<4
+joblib>=1.2,<2
+# Optional GRU: install torch>=2.0 for your platform; Captum is needed only for --attributions.

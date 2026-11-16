@@ -1,0 +1,12 @@
+name: rb-pca-stats
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26,<2
+  - pandas>=2.2,<3
+  - scipy>=1.11,<2
+  - scikit-learn>=1.3,<2
+  - statsmodels>=0.14,<0.15
+  - matplotlib>=3.7,<4
+# Proposed recipe; fresh solving and full study execution are unvalidated.

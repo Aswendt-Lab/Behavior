@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-16",
+  "source_commit": "9bc7ae76faffccf11448aef140a43ca6b5761f27",
+  "scope": "Loader/parser and missing-gap probe; no full extraction, statistics or classifier evaluation",
+  "csv_loading": [
+    {
+      "example": "PB1",
+      "frames": 312,
+      "columns": 57,
+      "original_filename": "PB_T2_8_1_BL_rotatingbeam_1_cropped_fps.csv",
+      "original_filename_accepted": false
+    },
+    {
+      "example": "PB2",
+      "frames": 387,
+      "columns": 57,
+      "original_filename": "PB_T2_8_1_BL_rotatingbeam_2_cropped_fps.csv",
+      "original_filename_accepted": false
+    },
+    {
+      "example": "PB-Trial1",
+      "frames": 387,
+      "columns": 57,
+      "original_filename": "PB_T3_1_1_BL_RB_Trial1_30.004651884013025_crop.csv",
+      "original_filename_accepted": false
+    },
+    {
+      "example": "SP",
+      "frames": 373,
+      "columns": 57,
+      "original_filename": "SP_T1.2.2_1_1_P3_RB_4_crop.csv",
+      "original_filename_accepted": false
+    },
+    {
+      "example": "SR-P7",
+      "frames": 511,
+      "columns": 57,
+      "original_filename": "SRs3i24c1m4-P7-RB-4_60.0_crop.csv",
+      "original_filename_accepted": false
+    },
+    {
+      "example": "PB-P28",
+      "frames": 743,
+      "columns": 57,
+      "original_filename": "PB_T2.6_1_1_P28_RotatingBeam_3_cropped 2.csv",
+      "original_filename_accepted": false
+    },
+    {
+      "example": "PB-Trial2",
+      "frames": 342,
+      "columns": 57,
+      "original_filename": "PB_T3_1_1_BL_RB_Trial2_29.974845670446147_crop.csv",
+      "original_filename_accepted": false
+    },
+    {
+      "example": "PB-P56",
+      "frames": 398,
+      "columns": 57,
+      "original_filename": "PB_T3_26_1_P56_RotatingBeam_4_cropped.csv",
+      "original_filename_accepted": false
+    }
+  ],
+  "total_frames": 3453,
+  "ten_frame_missing_gap_with_default_five_frame_limit": {
+    "filled": 10,
+    "remaining_missing": 0
+  }
+}

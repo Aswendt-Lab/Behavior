@@ -1,0 +1,82 @@
+{
+  "repository": "https://github.com/Aswendt-Lab/Behavioural_analysis",
+  "commit": "9bc7ae76faffccf11448aef140a43ca6b5761f27",
+  "imported_on": "2026-11-16",
+  "scope": "RotatingBeam/Deeplabcut_Analysis Python scripts and README plus root license; no study input/output datasets or older scripts imported",
+  "code_changes": [],
+  "upstream_license": "GPL-3.0",
+  "files": [
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/PCA_selected_features.py",
+      "path": "scripts/PCA_selected_features.py",
+      "bytes": 11571,
+      "sha256": "6731c03d264e5a9a65cca25e47e3e5538e243e2c01f1c54ac0708de1abd31e28"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/check_mouse_feature_outlier.py",
+      "path": "scripts/check_mouse_feature_outlier.py",
+      "bytes": 9154,
+      "sha256": "e5ca30f5f902b40a33c635432315f5092f92e1725ee97537696c8bec7a9ff6b1"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/l1_logistic_feature_selection.py",
+      "path": "scripts/l1_logistic_feature_selection.py",
+      "bytes": 17174,
+      "sha256": "484f7c5e783ef188cde3a0b144d4eee8024777722e68e9a681164fd4e5b1234a"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/pca_targeted_imputation_outlier.py",
+      "path": "scripts/pca_targeted_imputation_outlier.py",
+      "bytes": 9392,
+      "sha256": "2281b840e310f217c050f745553ca26c93ac0f19e37d7327c6801f18678fcd73"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/rotating_beam_FeatureExtraction.py",
+      "path": "scripts/rotating_beam_FeatureExtraction.py",
+      "bytes": 72641,
+      "sha256": "6da0438c05226339ac71aef457e3599f37352a9a5c47656c27f0fabf9bd79d59"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/rotating_beam_day12_feature_stats.py",
+      "path": "scripts/rotating_beam_day12_feature_stats.py",
+      "bytes": 12579,
+      "sha256": "f465b36ecfc324fe7302e583815706a2e06e36d6c2629072795b9eb71c237e47"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/run_fixed10_l1.py",
+      "path": "scripts/run_fixed10_l1.py",
+      "bytes": 6709,
+      "sha256": "0cb901ed481521bde9ce2dbf4e9e84d020a6e89256f63739851f57b9568b7e22"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/stroke_effect_analysis.py",
+      "path": "scripts/stroke_effect_analysis.py",
+      "bytes": 19273,
+      "sha256": "d648fdcdff49d71e19e43c1a8015d152504105becb52053cd34b5e4c902cde88"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/stroke_effected_features_day2_vs_day12.py",
+      "path": "scripts/stroke_effected_features_day2_vs_day12.py",
+      "bytes": 24111,
+      "sha256": "dcda1736ff9a3cd8d5ebe2a79c23df953a370a83c85a4d10bdb1fd7938ea4925"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/visualize_top10_features.py",
+      "path": "scripts/visualize_top10_features.py",
+      "bytes": 10202,
+      "sha256": "09b049b1bfc2dca70b1c34776bc81ec99819446e9bde77ea688cca0c6fb2c0da"
+    },
+    {
+      "source": "RotatingBeam/Deeplabcut_Analysis/Readme.md",
+      "path": "UPSTREAM_README.md",
+      "bytes": 2933,
+      "sha256": "acb5999706526a37735902e96c1ad9e5504e31b05262f15c96ec4e3c5762ad20"
+    },
+    {
+      "source": "LICENSE",
+      "path": "LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  ]
+}
