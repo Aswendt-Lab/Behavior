@@ -1,0 +1,57 @@
+data:
+  colormode: RGB
+  inference:
+    normalize_images: false
+device: mps
+metadata:
+  project_path: .
+  pose_config_path: dlc-models-pytorch/iteration-0/RotatingBeamGPUNov16-trainset95shuffle9/train/pytorch_config.yaml
+  bodyparts:
+  - snout
+  - neck
+  - upper_back
+  - middle_back
+  - tailbase
+  - shoulder_right
+  - elbow_right
+  - wrist_right
+  - forepaw_right
+  - forepaw_left
+  - hip_right
+  - knee_right
+  - ankle_right
+  - hindpaw_right
+  - hindpaw_left
+  - beam_left_top
+  - beam_left_bottom
+  - beam_right_top
+  - beam_right_bottom
+  unique_bodyparts: []
+  individuals:
+  - animal
+  with_identity: false
+method: bu
+model:
+  backbone:
+    type: RotatingBeamTFGraph
+    joints: 19
+  backbone_output_channels: 2048
+  heads:
+    bodypart:
+      type: RotatingBeamOutput
+      predictor:
+        type: RotatingBeamPredictor
+        locref_std: 7.2801
+      target_generator:
+        type: HeatmapGaussianGenerator
+        num_heatmaps: 19
+        pos_dist_thresh: 17
+        heatmap_mode: KEYPOINT
+        generate_locref: true
+        locref_std: 7.2801
+      criterion:
+        type: WeightedMSECriterion
+net_type: resnet_50
+runner:
+  load_weights_only: true
+train_settings: {}

@@ -18,6 +18,33 @@ from model import OriginalResNet50, decode
 ARCHITECTURE = "dlc-tf-slim-resnet50-os16-transpose3-stride2-v1"
 
 
+def resolve_options(config=None, **overrides):
+    """Load runner settings; config weights are relative to the config directory."""
+    options = {"weights": None, "device": "auto", "batch_size": 1,
+               "labeled": False, "pcutoff": 0.6}
+    if config is not None:
+        import yaml
+        config = Path(config).resolve()
+        settings = yaml.safe_load(config.read_text())
+        if not isinstance(settings, dict) or set(settings) - set(options):
+            raise ValueError("Unsupported runner configuration; this is not a DLC GUI project config")
+        options.update(settings)
+        if options["weights"] is not None:
+            options["weights"] = config.parent / Path(options["weights"])
+    options.update({key: value for key, value in overrides.items() if value is not None})
+    if options["weights"] is None:
+        raise ValueError("Supply --config or --weights")
+    if options["device"] not in ("auto", "mps", "cuda", "cpu"):
+        raise ValueError("Device must be auto, mps, cuda, or cpu")
+    if type(options["batch_size"]) is not int or options["batch_size"] < 1:
+        raise ValueError("Batch size must be a positive integer")
+    if type(options["labeled"]) is not bool:
+        raise ValueError("labeled must be true or false")
+    if not isinstance(options["pcutoff"], (int, float)) or not 0 <= options["pcutoff"] <= 1:
+        raise ValueError("pcutoff must be in [0,1]")
+    return options
+
+
 def sha256(path):
     h = hashlib.sha256()
     with Path(path).open("rb") as f:
@@ -61,12 +88,18 @@ def run(weights, videos, output, device="auto", batch_size=1, labeled=False, pcu
     device = select_device(device)
     artifact = torch.load(weights, map_location="cpu", weights_only=True)
     if "metadata" not in artifact or "architecture" not in artifact["metadata"]:
-        raise ValueError("Not a converted original-weight artifact; use legacy_gpu/convert.py first")
+        raise ValueError("Not a converted original-weight artifact; use runtime/convert.py first")
     metadata = artifact["metadata"]
     if metadata["architecture"] != ARCHITECTURE:
         raise ValueError("Unsupported converted architecture")
     model = OriginalResNet50(joints=len(metadata["bodyparts"])).eval()
-    model.load_state_dict(artifact["model"], strict=True)
+    state = artifact["model"]
+    prefix = metadata.get("dlc_packaging", {}).get("state_dict_prefix")
+    if prefix:
+        if not all(key.startswith(prefix) for key in state):
+            raise ValueError("Invalid packaged DLC state dictionary")
+        state = {key[len(prefix):]: value for key, value in state.items()}
+    model.load_state_dict(state, strict=True)
     model.to(device)
     output.mkdir(parents=True)
     report = {"model": metadata, "weights_sha256": sha256(weights), "device": str(device),
@@ -148,12 +181,16 @@ def run(weights, videos, output, device="auto", batch_size=1, labeled=False, pcu
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--weights", required=True, type=Path)
+    parser.add_argument("--config", type=Path, help="GPU runner YAML, not a DLC GUI config")
+    parser.add_argument("--weights", type=Path, help="Override weights in --config")
     parser.add_argument("--video", required=True, type=Path, nargs="+")
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--device", choices=["auto", "mps", "cuda", "cpu"], default="auto")
-    parser.add_argument("--batch-size", type=int, default=1)
-    parser.add_argument("--labeled-video", action="store_true")
-    parser.add_argument("--pcutoff", type=float, default=0.6)
+    parser.add_argument("--device", choices=["auto", "mps", "cuda", "cpu"])
+    parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--labeled-video", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--pcutoff", type=float)
     args = parser.parse_args()
-    run(args.weights, args.video, args.output, args.device, args.batch_size, args.labeled_video, args.pcutoff)
+    options = resolve_options(args.config, weights=args.weights, device=args.device,
+                              batch_size=args.batch_size, labeled=args.labeled_video,
+                              pcutoff=args.pcutoff)
+    run(videos=args.video, output=args.output, **options)

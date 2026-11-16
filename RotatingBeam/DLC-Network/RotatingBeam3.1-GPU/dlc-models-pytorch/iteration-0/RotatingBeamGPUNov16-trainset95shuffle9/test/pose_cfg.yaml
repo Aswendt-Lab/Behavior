@@ -1,0 +1,48 @@
+all_joints:
+- - 0
+- - 1
+- - 2
+- - 3
+- - 4
+- - 5
+- - 6
+- - 7
+- - 8
+- - 9
+- - 10
+- - 11
+- - 12
+- - 13
+- - 14
+- - 15
+- - 16
+- - 17
+- - 18
+all_joints_names:
+- snout
+- neck
+- upper_back
+- middle_back
+- tailbase
+- shoulder_right
+- elbow_right
+- wrist_right
+- forepaw_right
+- forepaw_left
+- hip_right
+- knee_right
+- ankle_right
+- hindpaw_right
+- hindpaw_left
+- beam_left_top
+- beam_left_bottom
+- beam_right_top
+- beam_right_bottom
+dataset: ''
+global_scale: 1.0
+init_weights: dlc-models-pytorch/iteration-0/RotatingBeamGPUNov16-trainset95shuffle9/train/snapshot-000.pt
+location_refinement: true
+locref_stdev: 7.2801
+net_type: resnet_50
+num_joints: 19
+scoremap_dir: test

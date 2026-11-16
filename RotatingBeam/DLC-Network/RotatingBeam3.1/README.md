@@ -1,12 +1,14 @@
-# RotatingBeam3.1: inference project
+# RotatingBeam3.1 — original refined Intel/TensorFlow project
 
-[Network methods, validation, and usage](../README.md#open-the-network-in-deeplabcut)
+[Network selection](../README.md) · [Illustrated GUI guide](../HOWTO.md) · [ARM / NVIDIA adaptation](../RotatingBeam3.1-GPU/README.md)
 
-ResNet-50, shuffle 7, training fraction 0.95, checkpoint 175,000. Open [config.yaml](config.yaml) in TensorFlow-based DeepLabCut 2.x and select shuffle 7.
+This is the inference subset of the supplied `RotatingBeam3.1-Sebastian_Kloubert-2020-07-12_refined` project: ResNet-50, shuffle **7**, training fraction **0.95**, checkpoint **175000**, 19 landmarks. The checkpoint data and index match that download byte for byte. It is not a copy of the complete training archive.
 
 ```text
 RotatingBeam3.1/
 ├── config.yaml
+├── environment-Intel.yml
+├── training-datasets/iteration-0/UnaugmentedDataSet_RotatingBeam3.1Jul12/metadata.yaml
 └── dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/
     ├── test/pose_cfg.yaml
     └── train/
@@ -15,16 +17,38 @@ RotatingBeam3.1/
         └── snapshot-175000.data-00000-of-00001
 ```
 
-The configuration, train/test pose settings, and checkpoint data/index total 98,463,726 bytes (93.9 MiB). DLC builds the inference graph from the pose settings and restores the data/index checkpoint, so the TensorFlow `.meta` graph, training logs, older checkpoints, videos, and labeled datasets are omitted. The training pose configuration is retained for DLC's scorer-name lookup.
+The current GPU model uses the later deNBI **shuffle 9 / 150000** variant trained for additional views. This folder deliberately retains the original **shuffle 7 / 175000** model for historical reproduction; selecting a different shuffle is not just selecting different hardware.
 
-Set `project_path` in `config.yaml` to the absolute path of this directory when moving the project. The [usage example](../README.md#open-the-network-in-deeplabcut) sets it automatically. Add new videos through DLC or pass their paths to `analyze_videos`; the copied `video_sets` mapping is empty. The annotation names, model settings, and directory names retain the original identifiers.
+## Reported Intel test machine
 
-This subset supports video inference. Training, relabeling, and labeled-frame evaluation require the original project data from GIN. The historical training dataset paths in the pose configuration refer to those archived files.
+The user reports successful analysis on a **Mac Pro (Late 2013)**, **macOS Monterey 12.7.6**, **3 GHz 10-core Intel Xeon E5**, **128 GB 1066 MHz DDR3 RAM**, according to the supplied system screenshot. GPU details and the exact tested package versions are not shown. This is the user's inference machine, not the original training server described in the thesis.
 
-## Source and license
+[environment-Intel.yml](environment-Intel.yml) preserves the environment supplied as used for training and evaluation. It omits DLC, TensorFlow, and pip-installed dependencies; it is an incomplete software record, not a working installer or a verified export of every package on this Mac Pro. Its original `prefix:` is a historical installation path.
+
+## Use the original project
+
+Use the existing TensorFlow-compatible DLC environment. Open [config.yaml](config.yaml) in DLC and select shuffle **7**, training fraction **0.95**. `snapshotindex: -1` selects the included 175000 snapshot. Set `project_path` to this folder's absolute path when moving the checkout. Run from the repository root:
+
+```python
+from pathlib import Path
+import deeplabcut
+
+config = str(Path("RotatingBeam/DLC-Network/RotatingBeam3.1/config.yaml").resolve())
+cfg = deeplabcut.auxiliaryfunctions.read_config(config)
+cfg["project_path"] = str(Path(config).parent)
+deeplabcut.auxiliaryfunctions.write_config(config, cfg)
+deeplabcut.analyze_videos(config, ["/absolute/path/to/beam_video.mp4"],
+                         shuffle=7, trainingsetindex=0, save_as_csv=True)
+```
+
+Follow the [illustrated guide](../HOWTO.md) for preparation and GUI settings. Prepared videos must retain the expected mouse/mirror/beam geometry; `cropping: false` means no additional global crop. The checkpoint is TensorFlow, not a DLC 3 PyTorch checkpoint. The historical thesis stack was DLC 2.2b7 / TensorFlow 1.13.1; that is not established as the exact software on the user's Mac Pro.
+
+The included metadata registers shuffle 7 for the separately tested DLC 3.0.0rc6 TensorFlow compatibility path. It supplies no training labels and does not make this inference subset trainable. In that ARM environment, original-model CPU inference used tensorflow-macos 2.12.0 with eager execution disabled; it is not an Intel environment recipe.
+
+Training data, other snapshots, videos, and evaluation datasets remain in the [source archive](https://doi.gin.g-node.org/10.12751/g-node.eey1nz/). They are unnecessary for inference and are not included here.
+
+## Source and integrity
 
 Kloubert S, Aswendt M, Wieters F (2020). *Automated movement analysis of mouse beam walking using neural networks*. G-Node. [DOI: 10.12751/g-node.eey1nz](https://doi.gin.g-node.org/10.12751/g-node.eey1nz/).
 
-Copied from the archived `RotatingBeam3.1-Sebastian_Kloubert-2020-07-12` project. Project paths and initialization paths were adjusted for the local subset, and historical video paths were removed. Weights and the checkpoint index are unchanged. [SOURCES.json](SOURCES.json) records source URLs, changes, sizes, and SHA-256 checksums.
-
-These files retain the archive's [CC BY-NC 4.0 license](LICENSE), separately from the repository's Apache-2.0 license.
+The data/index checkpoint is unchanged. Local paths and video lists were made portable; the TensorFlow engine and DLC 3 inference-shuffle registration are explicit. [SOURCES.json](SOURCES.json) records file hashes and modifications. The source [CC BY-NC 4.0 license](LICENSE) applies separately from the repository's Apache-2.0 license.

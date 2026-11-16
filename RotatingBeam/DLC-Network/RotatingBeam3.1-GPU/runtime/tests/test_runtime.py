@@ -11,7 +11,7 @@ import pandas as pd
 import torch
 from model import Head, OriginalResNet50, decode, stable_sigmoid
 from compare import compare
-from infer import select_device
+from infer import select_device, resolve_options
 
 
 class RuntimeTests(unittest.TestCase):
@@ -64,6 +64,27 @@ class RuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "no implicit CPU fallback"):
                 select_device("auto")
             self.assertEqual(select_device("cpu").type, "cpu")
+
+    def test_config_relative_weights_and_cli_overrides(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / "config.yaml"
+            config.write_text("weights: snapshot.pt\ndevice: auto\nbatch_size: 8\nlabeled: true\n")
+            options = resolve_options(config, device="cpu", labeled=False)
+            self.assertEqual(options["weights"], config.resolve().parent / "snapshot.pt")
+            self.assertEqual(options["device"], "cpu")
+            self.assertEqual(options["batch_size"], 8)
+            self.assertFalse(options["labeled"])
+            override = Path("other.pt")
+            self.assertEqual(resolve_options(config, weights=override)["weights"], override)
+
+    def test_config_rejects_dlc_project_or_invalid_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp) / "config.yaml"
+            for text in ("Task: RotatingBeam3.1\n", "weights: x.pt\nbatch_size: 0\n",
+                         "weights: x.pt\ndevice: typo\n", "weights: x.pt\nlabeled: wrong\n"):
+                config.write_text(text)
+                with self.assertRaises(ValueError):
+                    resolve_options(config)
 
     def test_comparison_rejects_drift_and_misalignment(self):
         columns = pd.MultiIndex.from_product([["scorer"], ["beam_left_top"], ["x", "y", "likelihood"]])

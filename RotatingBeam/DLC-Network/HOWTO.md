@@ -4,7 +4,7 @@
 
 Use the trained network to export body-part coordinates and create labeled videos for quality control. This procedure assumes a working TensorFlow-based DeepLabCut 2.x environment. The SOP illustrations show DLC 2.2.3; tab names may vary between versions.
 
-For Apple Silicon, use the [bundled GPU model and command-line instructions](RotatingBeam3.1-GPU/README.md). Prepare videos as in step 1, then use that runner for inference and labeled-video creation. The GUI steps below describe the original TensorFlow workflow.
+For the adapted ARM/NVIDIA model, use the [GPU project and DLC launcher](RotatingBeam3.1-GPU/README.md#open-in-deeplabcut). It opens the current **shuffle-9 / 150000** project with its custom PyTorch graph registered. The original TensorFlow instructions below retain shuffle 7 / 175000. Prepare videos as in step 1. The project-loading screenshots below describe the original TensorFlow workflow; the adapted project has its own `config.yaml` and PyTorch engine.
 
 ## 1. Prepare the videos
 
@@ -36,7 +36,7 @@ python -m deeplabcut
 2. Choose **Load existing project**.
 3. Click **Browse** and select this checkout's [`RotatingBeam3.1/config.yaml`](RotatingBeam3.1/config.yaml).
 4. Click **OK** to load it, then acknowledge **Project loaded!**.
-5. Check that `project_path` in the configuration points to the local `RotatingBeam3.1` directory. If it still contains `.` or another location, set it to the absolute path of that directory; the [Python quick start](README.md#open-the-network-in-deeplabcut) also sets it.
+5. Check that `project_path` in the configuration points to the local `RotatingBeam3.1` directory. If it still contains `.` or another location, set it to the absolute path of that directory; the [Python quick start](RotatingBeam3.1/README.md#use-the-original-project) also sets it.
 
 Keep `config.yaml` together with its `dlc-models` directory. The project already contains the trained checkpoint: frame extraction, labeling, training-dataset creation, and training are unnecessary for video inference.
 

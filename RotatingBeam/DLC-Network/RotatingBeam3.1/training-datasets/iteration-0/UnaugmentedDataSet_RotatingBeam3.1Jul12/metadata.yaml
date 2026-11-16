@@ -1,0 +1,7 @@
+# Inference-only shuffle registration for DLC 3 TensorFlow compatibility.
+shuffles:
+  RotatingBeam3.1Jul12-trainset95shuffle7:
+    train_fraction: 0.95
+    index: 7
+    split: 1
+    engine: tensorflow

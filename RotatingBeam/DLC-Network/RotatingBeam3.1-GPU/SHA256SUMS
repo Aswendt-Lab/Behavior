@@ -1,2 +1,2 @@
-cb260df45f983df2a71f32c0458437be8a6bb326dac15faca685793873afe307  snapshot-175000.json
-6af9bcbe94140b267443fc5e3a34e22559c2de097e4a3f4033cc4ec37e1b5e7f  snapshot-175000.pt
+1f9e378abd03118c6eea74186b7a33178e2ba1a2ff2a8ab450a2d22b050517b9  dlc-models-pytorch/iteration-0/RotatingBeamGPUNov16-trainset95shuffle9/train/snapshot-000.pt
+51e36b1b5c0e3150aa1ea6523ea7438299d828bfb054178857bd07bfc8a1f04f  dlc-models-pytorch/iteration-0/RotatingBeamGPUNov16-trainset95shuffle9/train/snapshot-000.json

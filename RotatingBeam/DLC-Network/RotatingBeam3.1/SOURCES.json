@@ -4,16 +4,17 @@
   "shuffle": 7,
   "iterations": 175000,
   "changes": [
-    "config.yaml: project_path set to . and historical video_sets replaced by {} for analysis of new videos.",
+    "config.yaml: local project_path is .; historical video_sets are {}; TensorFlow engine is explicit. DLC-compatible fields from the current working project are retained.",
     "train/test pose_cfg.yaml: init_weights points to the included checkpoint; train project_path set to .; other settings preserved.",
-    "Only the 175000 checkpoint data and index are included; other checkpoints, training data, and videos are omitted."
+    "Only checkpoint 175000 data and index are included; other checkpoints, training data, and videos are omitted.",
+    "Added inference-only shuffle-7 metadata for DLC 3 TensorFlow compatibility; no training labels are included."
   ],
   "files": [
     {
       "path": "config.yaml",
       "source": "https://gin.g-node.org/skloubert/Automated_Rotating_Beam_Analysis/raw/master/Networks/RotatingBeam3.1-Sebastian_Kloubert-2020-07-12/config.yaml",
-      "bytes": 2686,
-      "sha256": "d7a2350364cbd6126d0648340144f0a53acb6fa4ba51600ed726f1bbbb32f713"
+      "bytes": 2302,
+      "sha256": "4e5d64235cdb8295a5afaa81892fe7c95c44db76c0522d00e1f1ca896c66aa3e"
     },
     {
       "path": "dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/pose_cfg.yaml",
@@ -38,6 +39,19 @@
       "source": "https://gin.g-node.org/skloubert/Automated_Rotating_Beam_Analysis/raw/master/Networks/RotatingBeam3.1-Sebastian_Kloubert-2020-07-12/dlc-models/iteration-0/RotatingBeam3.1Jul12-trainset95shuffle7/train/snapshot-175000.data-00000-of-00001",
       "bytes": 98447332,
       "sha256": "65306a868e2a34e846ba9d435a034b3efa73360eb5b2b91b22192340c0396f94"
+    }
+  ],
+  "local_source_verification": {
+    "directory_name": "RotatingBeam3.1-Sebastian_Kloubert-2020-07-12_refined",
+    "date": "2026-11-16",
+    "checkpoint_data_and_index_byte_identical": true
+  },
+  "local_additions": [
+    {
+      "path": "training-datasets/iteration-0/UnaugmentedDataSet_RotatingBeam3.1Jul12/metadata.yaml",
+      "bytes": 201,
+      "sha256": "6b8fd386a38d0012ddcf67a0d2f8196b09a6f25c8856cc78962ecae0504d4df0",
+      "purpose": "DLC 3 inference shuffle registration; not archived training labels"
     }
   ]
 }

@@ -1,0 +1,6 @@
+# Optional standalone runner settings. config.yaml is the DLC project.
+weights: dlc-models-pytorch/iteration-0/RotatingBeamGPUNov16-trainset95shuffle9/train/snapshot-000.pt
+device: auto
+batch_size: 8
+labeled: true
+pcutoff: 0.6

@@ -24,19 +24,28 @@
   ],
   "task": "RotatingBeam3.1",
   "date": "Jul12",
-  "shuffle": 7,
-  "iterations": 175000,
+  "shuffle": 9,
+  "iterations": 150000,
   "stride": 8,
   "locref_stdev": 7.2801,
-  "scorer": "DLC_resnet50_RotatingBeam3.1Jul12shuffle7_175000",
+  "scorer": "DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000",
   "input": "RGB float32, 0..255, no resizing; original mean subtraction inside graph",
   "checkpoint_files": {
-    "snapshot-175000.index": "9988d47742b146d7627a9a25e37c4f34e0be883516d76ffd064216521b4650e6",
-    "snapshot-175000.data-00000-of-00001": "65306a868e2a34e846ba9d435a034b3efa73360eb5b2b91b22192340c0396f94"
+    "snapshot-150000.index": "cd1beed2ccd9868ff132d1834c4eff1f2cd4d914eedbf27372d4612eb50e3584",
+    "snapshot-150000.data-00000-of-00001": "9a366551cabbe9eddbe8a9fe31c4f507219de8ccc3cdd39de4e5b0d33fa5174c"
   },
   "source_doi": "10.12751/g-node.eey1nz",
   "weight_license": "CC-BY-NC-4.0",
   "torch_version": "2.6.0",
   "tensorflow_version": "2.12.0",
-  "retrained": false
+  "retrained": false,
+  "dlc_packaging": {
+    "task": "RotatingBeamGPU",
+    "scorer": "Behavior",
+    "date": "Nov16",
+    "source_artifact_sha256": "fb3bdb254f213a71ffdde28b8577d3d89ac6cd514275c3a9c86ec7075dc7a81e",
+    "state_dict_prefix": "backbone.network.",
+    "epochs_trained_in_adaptation": 0,
+    "note": "snapshot-000 is a packaging index, not the original 175000 training iterations"
+  }
 }

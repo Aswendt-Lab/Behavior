@@ -1,0 +1,15 @@
+# NVIDIA CUDA inference on Linux/Windows; install CUDA PyTorch separately.
+# GPU inference runner dependencies; no DLC or TensorFlow required.
+# Setup recipe, not a validated lock file. See README.md for the PyTorch install step.
+name: rb-nvidia
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - numpy>=1.23.5,<3
+      - pandas>=2,<3
+      - opencv-python>=4.8,<5
+      - tables>=3.8,<4
+      - PyYAML>=6,<7

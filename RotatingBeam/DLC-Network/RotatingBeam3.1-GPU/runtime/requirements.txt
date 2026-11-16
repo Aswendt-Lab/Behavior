@@ -4,4 +4,5 @@ numpy>=1.23.5,<3
 pandas>=2,<3
 opencv-python>=4.8,<5
 tables>=3.8,<4
-# One-time conversion only: TensorFlow and PyYAML (already in the tested M1 environment).
+PyYAML>=6,<7
+# One-time conversion only: TensorFlow (already in the tested M1 environment).

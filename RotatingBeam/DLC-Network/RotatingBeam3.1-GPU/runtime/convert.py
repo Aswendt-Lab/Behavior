@@ -93,7 +93,7 @@ def convert(project, output, shuffle=7, iterations=175000):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1] / "RotatingBeam3.1")
+    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[2] / "RotatingBeam3.1")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--shuffle", type=int, default=7)
     parser.add_argument("--iterations", type=int, default=175000)

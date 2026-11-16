@@ -1,6 +1,0 @@
-# Install a matching torch/torchvision pair for the target hardware first.
-# Top-level versions from the working M1 installation; transitive dependencies resolve anew.
-numpy==1.23.5
-pandas==2.2.3
-albumentations==1.3.0
-deeplabcut @ git+https://github.com/DeepLabCut/DeepLabCut.git@ad5c0c4c2405faa84a536da527fc78cca2462219

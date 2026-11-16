@@ -1,0 +1,7 @@
+# Inference-only shuffle registration; not a newly generated training split.
+shuffles:
+  RotatingBeamGPUNov16-trainset95shuffle9:
+    train_fraction: 0.95
+    index: 9
+    split: 9
+    engine: pytorch
