@@ -44,6 +44,8 @@ The original TensorFlow source checkpoint was trained for **150000 iterations**.
 
 ## Video-by-video checks and limits
 
+Download the [eight example recordings, labeled videos and reproducible verification results](examples/README.md).
+
 The five user-tested shuffle-9 recordings (PB1, PB2, PB BL Trial1, SP, SR) were compared to historical outputs across **1970 frames / 37430 landmark-frame predictions**. The source videos are identical; CSV/HDF5 and full-prediction exports agree. Historical checkpoints were shuffle 7, 8, or 9 depending on the recording. Typical median disagreement is 1.9–3.2 pixels against different historical trained variants, and 0.143 pixels against the historical shuffle-9 SP result.
 
 The worst-frame review supports broader default use: inspected shuffle-9 predictions correct several historical reflection/background/orientation errors, and traversal start/end sanity checks remain close. Full 373-frame TensorFlow/MPS comparison on SP and selected difficult-frame comparisons on the other four videos pass the unchanged numerical gates. See [validation and per-video results](RotatingBeam3.1-GPU/runtime/VALIDATION.md).

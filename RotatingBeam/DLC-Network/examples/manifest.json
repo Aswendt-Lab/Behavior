@@ -1,0 +1,1433 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-11-16",
+  "model": "RotatingBeamGPU shuffle 9 / 150000",
+  "model_sha256": "1f9e378abd03118c6eea74186b7a33178e2ba1a2ff2a8ab450a2d22b050517b9",
+  "recordings": [
+    {
+      "id": "PB1",
+      "original_video_name": "PB_T2_8_1_BL_rotatingbeam_1_cropped_fps.mp4",
+      "frames": 312,
+      "historical_model": "7_175000",
+      "current_result_origin": "user DLC run, temporary project RotatingBeamSPGPU",
+      "overlay_cutoff": 0.95,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 4397,
+          "gpu_accepted": 4370,
+          "accepted_by_both": 4180,
+          "reference_only": 217,
+          "gpu_only": 190,
+          "coordinate_error_px": {
+            "n": 4180,
+            "mean": 14.759741394650872,
+            "median": 2.176694360465242,
+            "p95": 7.714907157791704,
+            "p99": 25.616491069348335,
+            "max": 1485.3140808058342
+          },
+          "over_1px": 3385,
+          "over_5px": 635,
+          "over_10px": 114,
+          "over_50px": 38
+        },
+        "0.9": {
+          "reference_accepted": 3864,
+          "gpu_accepted": 3894,
+          "accepted_by_both": 3666,
+          "reference_only": 198,
+          "gpu_only": 228,
+          "coordinate_error_px": {
+            "n": 3666,
+            "mean": 2.517404212688433,
+            "median": 1.91832654034051,
+            "p95": 6.247639393632691,
+            "p99": 8.341389114689257,
+            "max": 41.558940254059586
+          },
+          "over_1px": 2896,
+          "over_5px": 400,
+          "over_10px": 13,
+          "over_50px": 0
+        },
+        "0.95": {
+          "reference_accepted": 3671,
+          "gpu_accepted": 3602,
+          "accepted_by_both": 3389,
+          "reference_only": 282,
+          "gpu_only": 213,
+          "coordinate_error_px": {
+            "n": 3389,
+            "mean": 2.395283319606165,
+            "median": 1.7956605134625578,
+            "p95": 6.023146720812691,
+            "p99": 7.8445061048723534,
+            "max": 26.63802818866241
+          },
+          "over_1px": 2632,
+          "over_5px": 330,
+          "over_10px": 6,
+          "over_50px": 0
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 5928,
+        "mean": 152.67620966387818,
+        "median": 3.2976887838553672,
+        "p95": 1590.848470880366,
+        "p99": 1626.802323736452,
+        "max": 1658.3818692145126
+      },
+      "tensor_flow_parity": "selected_frames",
+      "historical_overlay_fps": 28.34
+    },
+    {
+      "id": "PB2",
+      "original_video_name": "PB_T2_8_1_BL_rotatingbeam_2_cropped_fps.mp4",
+      "frames": 387,
+      "historical_model": "7_175000",
+      "current_result_origin": "user DLC run, temporary project RotatingBeamSPGPU",
+      "overlay_cutoff": 0.95,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 6124,
+          "gpu_accepted": 6069,
+          "accepted_by_both": 5817,
+          "reference_only": 307,
+          "gpu_only": 252,
+          "coordinate_error_px": {
+            "n": 5817,
+            "mean": 4.7180515164505215,
+            "median": 2.1766456384280346,
+            "p95": 7.272565592039016,
+            "p99": 17.60196075484324,
+            "max": 1473.0746350841491
+          },
+          "over_1px": 4702,
+          "over_5px": 732,
+          "over_10px": 145,
+          "over_50px": 39
+        },
+        "0.9": {
+          "reference_accepted": 5475,
+          "gpu_accepted": 5514,
+          "accepted_by_both": 5220,
+          "reference_only": 255,
+          "gpu_only": 294,
+          "coordinate_error_px": {
+            "n": 5220,
+            "mean": 2.9876434714791844,
+            "median": 2.0346326651015905,
+            "p95": 6.024668259304039,
+            "p99": 9.252470926849453,
+            "max": 242.66067606048446
+          },
+          "over_1px": 4133,
+          "over_5px": 475,
+          "over_10px": 42,
+          "over_50px": 14
+        },
+        "0.95": {
+          "reference_accepted": 5236,
+          "gpu_accepted": 5244,
+          "accepted_by_both": 4938,
+          "reference_only": 298,
+          "gpu_only": 306,
+          "coordinate_error_px": {
+            "n": 4938,
+            "mean": 2.4718378755634935,
+            "median": 1.980062503586352,
+            "p95": 5.782998780076074,
+            "p99": 8.06864545548856,
+            "max": 242.66067606048446
+          },
+          "over_1px": 3869,
+          "over_5px": 406,
+          "over_10px": 18,
+          "over_50px": 2
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 7353,
+        "mean": 34.81601207932245,
+        "median": 2.786993480777618,
+        "p95": 94.38656752069177,
+        "p99": 1352.8087245962492,
+        "max": 1502.9504644883154
+      },
+      "tensor_flow_parity": "selected_frames"
+    },
+    {
+      "id": "PB-Trial1",
+      "original_video_name": "PB_T3_1_1_BL_RB_Trial1_30.004651884013025_crop.mp4",
+      "frames": 387,
+      "historical_model": "8_200000",
+      "current_result_origin": "user DLC run, temporary project RotatingBeamSPGPU",
+      "overlay_cutoff": 0.95,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 5902,
+          "gpu_accepted": 5837,
+          "accepted_by_both": 5753,
+          "reference_only": 149,
+          "gpu_only": 84,
+          "coordinate_error_px": {
+            "n": 5753,
+            "mean": 3.5260114983523425,
+            "median": 2.3976702824033116,
+            "p95": 10.775481658483773,
+            "p99": 16.522331584275108,
+            "max": 39.957034653926776
+          },
+          "over_1px": 5183,
+          "over_5px": 1122,
+          "over_10px": 326,
+          "over_50px": 0
+        },
+        "0.9": {
+          "reference_accepted": 5561,
+          "gpu_accepted": 5309,
+          "accepted_by_both": 5182,
+          "reference_only": 379,
+          "gpu_only": 127,
+          "coordinate_error_px": {
+            "n": 5182,
+            "mean": 3.109297063179808,
+            "median": 2.2018026263797736,
+            "p95": 8.98775333685855,
+            "p99": 14.122452424132907,
+            "max": 30.830158248416023
+          },
+          "over_1px": 4620,
+          "over_5px": 793,
+          "over_10px": 209,
+          "over_50px": 0
+        },
+        "0.95": {
+          "reference_accepted": 5359,
+          "gpu_accepted": 4971,
+          "accepted_by_both": 4818,
+          "reference_only": 541,
+          "gpu_only": 153,
+          "coordinate_error_px": {
+            "n": 4818,
+            "mean": 2.89576317485936,
+            "median": 2.0886366330374466,
+            "p95": 7.969773836329,
+            "p99": 13.368554222065638,
+            "max": 22.765406677898444
+          },
+          "over_1px": 4270,
+          "over_5px": 613,
+          "over_10px": 155,
+          "over_50px": 0
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 7353,
+        "mean": 76.3811957180106,
+        "median": 3.1209969859168356,
+        "p95": 243.50992651114245,
+        "p99": 1484.149721227261,
+        "max": 1502.8175763338552
+      },
+      "tensor_flow_parity": "selected_frames"
+    },
+    {
+      "id": "SP",
+      "original_video_name": "SP_T1.2.2_1_1_P3_RB_4_crop.mp4",
+      "frames": 373,
+      "historical_model": "9_150000",
+      "current_result_origin": "user DLC run, temporary project RotatingBeamSPGPU",
+      "overlay_cutoff": 0.95,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 3297,
+          "gpu_accepted": 3360,
+          "accepted_by_both": 3225,
+          "reference_only": 72,
+          "gpu_only": 135,
+          "coordinate_error_px": {
+            "n": 3225,
+            "mean": 1.3351643705871763,
+            "median": 0.16396873567766324,
+            "p95": 0.8781336196454327,
+            "p99": 5.1962816403568866,
+            "max": 298.0216249599827
+          },
+          "over_1px": 150,
+          "over_5px": 34,
+          "over_10px": 22,
+          "over_50px": 16
+        },
+        "0.9": {
+          "reference_accepted": 2035,
+          "gpu_accepted": 2058,
+          "accepted_by_both": 2006,
+          "reference_only": 29,
+          "gpu_only": 52,
+          "coordinate_error_px": {
+            "n": 2006,
+            "mean": 0.25008796364188157,
+            "median": 0.14298453953564058,
+            "p95": 0.6562418753285733,
+            "p99": 2.376607190513866,
+            "max": 10.723737184919653
+          },
+          "over_1px": 64,
+          "over_5px": 3,
+          "over_10px": 1,
+          "over_50px": 0
+        },
+        "0.95": {
+          "reference_accepted": 1764,
+          "gpu_accepted": 1747,
+          "accepted_by_both": 1736,
+          "reference_only": 28,
+          "gpu_only": 11,
+          "coordinate_error_px": {
+            "n": 1736,
+            "mean": 0.21962109682164438,
+            "median": 0.13669424765996172,
+            "p95": 0.5916374132149373,
+            "p99": 2.1228875937209732,
+            "max": 3.3500773222995894
+          },
+          "over_1px": 48,
+          "over_5px": 0,
+          "over_10px": 0,
+          "over_50px": 0
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 7087,
+        "mean": 13.11517820732303,
+        "median": 0.14931841824599965,
+        "p95": 1.5745408972621846,
+        "p99": 571.4568286806632,
+        "max": 1368.0920326321072
+      },
+      "tensor_flow_parity": "full"
+    },
+    {
+      "id": "SR-P7",
+      "original_video_name": "SRs3i24c1m4-P7-RB-4_60.0_crop.mp4",
+      "frames": 511,
+      "historical_model": "8_200000",
+      "current_result_origin": "user DLC run, temporary project RotatingBeamSPGPU",
+      "overlay_cutoff": 0.95,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 7709,
+          "gpu_accepted": 7863,
+          "accepted_by_both": 7441,
+          "reference_only": 268,
+          "gpu_only": 422,
+          "coordinate_error_px": {
+            "n": 7441,
+            "mean": 5.053277965952665,
+            "median": 3.543101444442027,
+            "p95": 11.854637056973209,
+            "p99": 27.21201305718681,
+            "max": 1658.8033103851692
+          },
+          "over_1px": 6891,
+          "over_5px": 2185,
+          "over_10px": 523,
+          "over_50px": 9
+        },
+        "0.9": {
+          "reference_accepted": 7080,
+          "gpu_accepted": 6770,
+          "accepted_by_both": 6377,
+          "reference_only": 703,
+          "gpu_only": 393,
+          "coordinate_error_px": {
+            "n": 6377,
+            "mean": 3.9149179207297573,
+            "median": 3.189145973498297,
+            "p95": 8.637093634094093,
+            "p99": 17.423005459879462,
+            "max": 83.94470833237122
+          },
+          "over_1px": 5849,
+          "over_5px": 1469,
+          "over_10px": 229,
+          "over_50px": 4
+        },
+        "0.95": {
+          "reference_accepted": 6656,
+          "gpu_accepted": 6208,
+          "accepted_by_both": 5832,
+          "reference_only": 824,
+          "gpu_only": 376,
+          "coordinate_error_px": {
+            "n": 5832,
+            "mean": 3.575670779016374,
+            "median": 2.9956714722631173,
+            "p95": 7.472641983418361,
+            "p99": 13.202044817692622,
+            "max": 81.69424021318954
+          },
+          "over_1px": 5318,
+          "over_5px": 1143,
+          "over_10px": 116,
+          "over_50px": 1
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 9709,
+        "mean": 64.71213314438144,
+        "median": 4.360090506365069,
+        "p95": 81.79621807898,
+        "p99": 1715.1710564732377,
+        "max": 1850.7317504338296
+      },
+      "tensor_flow_parity": "selected_frames"
+    },
+    {
+      "id": "PB-P28",
+      "original_video_name": "PB_T2.6_1_1_P28_RotatingBeam_3_cropped 2.mp4",
+      "frames": 743,
+      "historical_model": "7_175000",
+      "current_result_origin": "additional standalone MPS verification run",
+      "overlay_cutoff": 0.6,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 11290,
+          "gpu_accepted": 11268,
+          "accepted_by_both": 10832,
+          "reference_only": 458,
+          "gpu_only": 436,
+          "coordinate_error_px": {
+            "n": 10832,
+            "mean": 2.865239100757694,
+            "median": 1.9820631394414248,
+            "p95": 7.364700171366984,
+            "p99": 14.658081500246652,
+            "max": 44.243186605972106
+          },
+          "over_1px": 9489,
+          "over_5px": 1282,
+          "over_10px": 261,
+          "over_50px": 0
+        },
+        "0.9": {
+          "reference_accepted": 10143,
+          "gpu_accepted": 9658,
+          "accepted_by_both": 9320,
+          "reference_only": 823,
+          "gpu_only": 338,
+          "coordinate_error_px": {
+            "n": 9320,
+            "mean": 2.394365951063653,
+            "median": 1.8539094680946553,
+            "p95": 5.684154108523222,
+            "p99": 9.099854195561237,
+            "max": 37.418196569907174
+          },
+          "over_1px": 8056,
+          "over_5px": 656,
+          "over_10px": 78,
+          "over_50px": 0
+        },
+        "0.95": {
+          "reference_accepted": 9605,
+          "gpu_accepted": 8904,
+          "accepted_by_both": 8609,
+          "reference_only": 996,
+          "gpu_only": 295,
+          "coordinate_error_px": {
+            "n": 8609,
+            "mean": 2.226034452679784,
+            "median": 1.806216801743994,
+            "p95": 5.090094533261817,
+            "p99": 7.930212301635684,
+            "max": 24.193682036590047
+          },
+          "over_1px": 7400,
+          "over_5px": 456,
+          "over_10px": 28,
+          "over_50px": 0
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 14117,
+        "mean": 54.99547578915916,
+        "median": 2.4716261884671233,
+        "p95": 224.03878990374378,
+        "p99": 1333.410588114291,
+        "max": 1623.0744107574599
+      },
+      "tensor_flow_parity": "not_rerun"
+    },
+    {
+      "id": "PB-Trial2",
+      "original_video_name": "PB_T3_1_1_BL_RB_Trial2_29.974845670446147_crop.mp4",
+      "frames": 342,
+      "historical_model": "8_200000",
+      "current_result_origin": "additional standalone MPS verification run",
+      "overlay_cutoff": 0.6,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 4636,
+          "gpu_accepted": 4605,
+          "accepted_by_both": 4515,
+          "reference_only": 121,
+          "gpu_only": 90,
+          "coordinate_error_px": {
+            "n": 4515,
+            "mean": 2.798587599764727,
+            "median": 1.9241877672320116,
+            "p95": 7.339382190983514,
+            "p99": 13.428297165260862,
+            "max": 48.819529242338035
+          },
+          "over_1px": 3698,
+          "over_5px": 517,
+          "over_10px": 112,
+          "over_50px": 0
+        },
+        "0.9": {
+          "reference_accepted": 4393,
+          "gpu_accepted": 4217,
+          "accepted_by_both": 4169,
+          "reference_only": 224,
+          "gpu_only": 48,
+          "coordinate_error_px": {
+            "n": 4169,
+            "mean": 2.425313320873986,
+            "median": 1.8036970709601776,
+            "p95": 5.9265141853441,
+            "p99": 10.801546905248351,
+            "max": 37.553853039007045
+          },
+          "over_1px": 3362,
+          "over_5px": 323,
+          "over_10px": 55,
+          "over_50px": 0
+        },
+        "0.95": {
+          "reference_accepted": 4286,
+          "gpu_accepted": 4038,
+          "accepted_by_both": 4002,
+          "reference_only": 284,
+          "gpu_only": 36,
+          "coordinate_error_px": {
+            "n": 4002,
+            "mean": 2.287595046161867,
+            "median": 1.7659278945773185,
+            "p95": 5.420327296725957,
+            "p99": 9.997961102010121,
+            "max": 14.959263431055776
+          },
+          "over_1px": 3201,
+          "over_5px": 255,
+          "over_10px": 40,
+          "over_50px": 0
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 6498,
+        "mean": 115.74277286213774,
+        "median": 2.979036832917478,
+        "p95": 1375.6545725290543,
+        "p99": 1502.6477592500382,
+        "max": 1565.7796109831713
+      },
+      "tensor_flow_parity": "not_rerun"
+    },
+    {
+      "id": "PB-P56",
+      "original_video_name": "PB_T3_26_1_P56_RotatingBeam_4_cropped.mp4",
+      "frames": 398,
+      "historical_model": "7_175000",
+      "current_result_origin": "additional standalone MPS verification run",
+      "overlay_cutoff": 0.6,
+      "historical_comparison": {
+        "0.6": {
+          "reference_accepted": 6649,
+          "gpu_accepted": 6410,
+          "accepted_by_both": 6273,
+          "reference_only": 376,
+          "gpu_only": 137,
+          "coordinate_error_px": {
+            "n": 6273,
+            "mean": 7.907005672437569,
+            "median": 2.3571225466680743,
+            "p95": 6.486798184418621,
+            "p99": 21.011391080304886,
+            "max": 1407.5975047379854
+          },
+          "over_1px": 5251,
+          "over_5px": 744,
+          "over_10px": 135,
+          "over_50px": 34
+        },
+        "0.9": {
+          "reference_accepted": 6043,
+          "gpu_accepted": 6021,
+          "accepted_by_both": 5825,
+          "reference_only": 218,
+          "gpu_only": 196,
+          "coordinate_error_px": {
+            "n": 5825,
+            "mean": 2.7005459721909095,
+            "median": 2.2310055196168888,
+            "p95": 5.873893928376461,
+            "p99": 8.318794939353397,
+            "max": 218.16808936950903
+          },
+          "over_1px": 4826,
+          "over_5px": 537,
+          "over_10px": 36,
+          "over_50px": 2
+        },
+        "0.95": {
+          "reference_accepted": 5848,
+          "gpu_accepted": 5835,
+          "accepted_by_both": 5619,
+          "reference_only": 229,
+          "gpu_only": 216,
+          "coordinate_error_px": {
+            "n": 5619,
+            "mean": 2.570362577974118,
+            "median": 2.195550940536541,
+            "p95": 5.702240855860056,
+            "p99": 7.697759762107451,
+            "max": 40.11028451162584
+          },
+          "over_1px": 4636,
+          "over_5px": 481,
+          "over_10px": 26,
+          "over_50px": 0
+        }
+      },
+      "all_coordinate_disagreement_px": {
+        "n": 7562,
+        "mean": 58.95580844866153,
+        "median": 2.8278248895595857,
+        "p95": 182.1255898775312,
+        "p99": 1596.246201758451,
+        "max": 1612.8352374413919
+      },
+      "tensor_flow_parity": "not_rerun"
+    }
+  ],
+  "files": [
+    {
+      "path": "PB1/raw.mp4",
+      "source": "videos_newnetworkARM/PB_T2_8_1_BL_rotatingbeam_1_cropped_fps.mp4",
+      "bytes": 807842,
+      "sha256": "6303fb1b4bfe6735acd3acd3ccc814f474d8a592d49c79f882837ebd6946ac82"
+    },
+    {
+      "path": "PB1/historical.h5",
+      "source": "videos_oldnetworkIntel/PB_T2_8_1_BL_rotatingbeam_1_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle7_175000.h5",
+      "bytes": 217722,
+      "sha256": "25a5a2617df867da4f6527871f6e2325ad0d6664129aecfeec752fa3a173a8b4"
+    },
+    {
+      "path": "PB1/shuffle9.h5",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T2_8_1_BL_rotatingbeam_1_cropped_fpsDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.h5",
+      "bytes": 152210,
+      "sha256": "32768342d2a7e341e9025aab383b7d643db148b9f49e2aa4e05746b05d6eeeb3"
+    },
+    {
+      "path": "PB1/shuffle9.csv",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T2_8_1_BL_rotatingbeam_1_cropped_fpsDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.csv",
+      "bytes": 184715,
+      "sha256": "b878a2e6a8386b943d80b7df97a79f11b43f6eedab540e6868e9ca802c74d3a6"
+    },
+    {
+      "path": "PB1/historical_labeled.mp4",
+      "source": "videos_oldnetworkIntel/PB_T2_8_1_BL_rotatingbeam_1_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle7_175000_labeled.mp4",
+      "bytes": 2358424,
+      "sha256": "c409b2c3cd060678f1ed1e92fcdd97ca1586b06b38f860581035b0c476180f36"
+    },
+    {
+      "path": "PB1/shuffle9_labeled.mp4",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T2_8_1_BL_rotatingbeam_1_cropped_fpsDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000_p95_labeled.mp4",
+      "bytes": 552307,
+      "sha256": "bc3b4a0f1887c6b3b60982f6a0ad5c494594eec5596f32b44fb0b9699edf44fa"
+    },
+    {
+      "path": "PB2/raw.mp4",
+      "source": "videos_newnetworkARM/PB_T2_8_1_BL_rotatingbeam_2_cropped_fps.mp4",
+      "bytes": 906538,
+      "sha256": "c118e92c2f728fe1d28aca5258e6758dee9b9186f2506f8bb859a287d5d3a826"
+    },
+    {
+      "path": "PB2/historical.h5",
+      "source": "videos_oldnetworkIntel/PB_T2_8_1_BL_rotatingbeam_2_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle7_175000.h5",
+      "bytes": 217722,
+      "sha256": "a879351d69fe981af3622ee1a5367a34d47ff8d9799a88cc31235054e806a65c"
+    },
+    {
+      "path": "PB2/shuffle9.h5",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T2_8_1_BL_rotatingbeam_2_cropped_fpsDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.h5",
+      "bytes": 152211,
+      "sha256": "875b493d8e6f11e336a979b5bd1df4f538b14f0435e10055de771b9fcb04ad3f"
+    },
+    {
+      "path": "PB2/shuffle9.csv",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T2_8_1_BL_rotatingbeam_2_cropped_fpsDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.csv",
+      "bytes": 227075,
+      "sha256": "19f321bf227571cfb3f20e23905e831cbe1220b9f9a213eaff79733d218df0dd"
+    },
+    {
+      "path": "PB2/shuffle9_labeled.mp4",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T2_8_1_BL_rotatingbeam_2_cropped_fpsDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000_p95_labeled.mp4",
+      "bytes": 601504,
+      "sha256": "0095ec1fbdd96f35607f483571119d77727e8d01416b443860df07ce6d9937fb"
+    },
+    {
+      "path": "PB-Trial1/raw.mp4",
+      "source": "videos_newnetworkARM/PB_T3_1_1_BL_RB_Trial1_30.004651884013025_crop.mp4",
+      "bytes": 4360513,
+      "sha256": "f631d8097cd8c48eda21b56bb5bc02300996786a582d49af6880df753b501fe4"
+    },
+    {
+      "path": "PB-Trial1/historical.h5",
+      "source": "videos_oldnetworkIntel/PB_T3_1_1_BL_RB_Trial1_30.004651884013025_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle8_200000.h5",
+      "bytes": 217722,
+      "sha256": "11839bc653febe26fe55249b2347650cf26320f5d7b8e10ffd4aa57bacb6ec48"
+    },
+    {
+      "path": "PB-Trial1/shuffle9.h5",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T3_1_1_BL_RB_Trial1_30.004651884013025_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.h5",
+      "bytes": 152211,
+      "sha256": "61c923997f1cb2b2071d28960e491bcf730b13f8ab276a51342f5f247b7090b2"
+    },
+    {
+      "path": "PB-Trial1/shuffle9.csv",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T3_1_1_BL_RB_Trial1_30.004651884013025_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.csv",
+      "bytes": 226925,
+      "sha256": "f039502784a1facb52e67ecd478873ca3379f38e670fa72d2436bc75bdfb91bb"
+    },
+    {
+      "path": "PB-Trial1/historical_labeled.mp4",
+      "source": "videos_oldnetworkIntel/PB_T3_1_1_BL_RB_Trial1_30.004651884013025_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle8_200000_labeled.mp4",
+      "bytes": 4337997,
+      "sha256": "287ad0f88f3962464d9a85c3b29d941fb10eff6d16d18a1512a8843a96874eff"
+    },
+    {
+      "path": "PB-Trial1/shuffle9_labeled.mp4",
+      "source": "videos_RotatingBeamSPGPU-DLC/PB_T3_1_1_BL_RB_Trial1_30.004651884013025_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000_p95_labeled.mp4",
+      "bytes": 1144105,
+      "sha256": "b8748064d249607f65cb1dce95a8318ddee2c25d1dda91dd88b9d36da64a7697"
+    },
+    {
+      "path": "SP/raw.mp4",
+      "source": "videos_newnetworkARM/SP_T1.2.2_1_1_P3_RB_4_crop.mp4",
+      "bytes": 1052232,
+      "sha256": "bad5fe33e08c63e10aed9a160ac2e7501b73f80323035c7b3de235dec56cf12a"
+    },
+    {
+      "path": "SP/historical.h5",
+      "source": "videos_oldnetworkIntel/SP_T1.2.2_1_1_P3_RB_4_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 217722,
+      "sha256": "070f0d4a854d0d96563c4dbc6a769361263780531f9f5d7ed3e16e1a11f1cad3"
+    },
+    {
+      "path": "SP/shuffle9.h5",
+      "source": "videos_RotatingBeamSPGPU-DLC/SP_T1.2.2_1_1_P3_RB_4_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.h5",
+      "bytes": 152209,
+      "sha256": "8dacb7e3b128684ad78134dfaf4796de1f1679945bb9cb7086c61ab0e984c72f"
+    },
+    {
+      "path": "SP/shuffle9.csv",
+      "source": "videos_RotatingBeamSPGPU-DLC/SP_T1.2.2_1_1_P3_RB_4_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.csv",
+      "bytes": 218005,
+      "sha256": "4cdb2325c68dfbff821fa534919db92a9c3326f622f8cb56dcbfb4374883130e"
+    },
+    {
+      "path": "SP/historical_labeled.mp4",
+      "source": "videos_oldnetworkIntel/SP_T1.2.2_1_1_P3_RB_4_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000_labeled.mp4",
+      "bytes": 838159,
+      "sha256": "198fbe3676e9d8c9957f66c2f0788f06b912bdcd02a8347f281220ab56ec7b4d"
+    },
+    {
+      "path": "SP/shuffle9_labeled.mp4",
+      "source": "videos_RotatingBeamSPGPU-DLC/SP_T1.2.2_1_1_P3_RB_4_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000_p95_labeled.mp4",
+      "bytes": 820062,
+      "sha256": "dd8e2f5cdc50c27586987cab5811f5d7b5ae06a12c2325514a896556f98a001f"
+    },
+    {
+      "path": "SR-P7/raw.mp4",
+      "source": "videos_newnetworkARM/SRs3i24c1m4-P7-RB-4_60.0_crop.mp4",
+      "bytes": 3556876,
+      "sha256": "e0a94698d40a58ce85bf020a42997773bb70594421615a883e9e43ec0c3c0b71"
+    },
+    {
+      "path": "SR-P7/historical.h5",
+      "source": "videos_oldnetworkIntel/SRs3i24c1m4-P7-RB-4_60.0_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle8_200000.h5",
+      "bytes": 283144,
+      "sha256": "e463328628968541c65048aea6731b4ff5031247dc9c1f2c07e2fd4b0bd214df"
+    },
+    {
+      "path": "SR-P7/shuffle9.h5",
+      "source": "videos_RotatingBeamSPGPU-DLC/SRs3i24c1m4-P7-RB-4_60.0_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.h5",
+      "bytes": 152203,
+      "sha256": "6313e69ba97401ff9ad5fb45de6c542ea90656799c7e17f1507340e57bf73849"
+    },
+    {
+      "path": "SR-P7/shuffle9.csv",
+      "source": "videos_RotatingBeamSPGPU-DLC/SRs3i24c1m4-P7-RB-4_60.0_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000.csv",
+      "bytes": 297672,
+      "sha256": "44e6862c553de346c0e009ce3ab31ff7633f839b2273c96e449e9d8f70a3e2b1"
+    },
+    {
+      "path": "SR-P7/historical_labeled.mp4",
+      "source": "videos_oldnetworkIntel/SRs3i24c1m4-P7-RB-4_60.0_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle8_200000_labeled.mp4",
+      "bytes": 3806800,
+      "sha256": "f8f9d568137fc6ca99c77e632d4e0b7deb96b22884d6553c1a03844df885b5a8"
+    },
+    {
+      "path": "SR-P7/shuffle9_labeled.mp4",
+      "source": "videos_RotatingBeamSPGPU-DLC/SRs3i24c1m4-P7-RB-4_60.0_cropDLC_Resnet50_RotatingBeamSPGPUNov16shuffle9_snapshot_000_p95_labeled.mp4",
+      "bytes": 687753,
+      "sha256": "3a7473c76cf1e3c769a3576bca6da0d36dffcf58a59446d42a55e1351978d1b3"
+    },
+    {
+      "path": "PB-P28/raw.mp4",
+      "source": "videos_newnetworkARM/PB_T2.6_1_1_P28_RotatingBeam_3_cropped 2.mp4",
+      "bytes": 2492194,
+      "sha256": "0fe37b410d9b43f6e78dc21413ce6397d9b990abdfe32e46efdfe200c8e3394a"
+    },
+    {
+      "path": "PB-P28/historical.h5",
+      "source": "videos_oldnetworkIntel/PB_T2.6_1_1_P28_RotatingBeam_3_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle7_175000.h5",
+      "bytes": 414002,
+      "sha256": "61fef729d2d77b52a403ef2c9ff3e3a93612b06672a22de456c6900276be49b6"
+    },
+    {
+      "path": "PB-P28/shuffle9.h5",
+      "source": "verification-run/PB_T2.6_1_1_P28_RotatingBeam_3_cropped 2DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 188380,
+      "sha256": "1fd6e5d632698a9fee8be17ff3b3b59eae985021932696acf1d9144c1c8f59e8"
+    },
+    {
+      "path": "PB-P28/shuffle9.csv",
+      "source": "verification-run/PB_T2.6_1_1_P28_RotatingBeam_3_cropped 2DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.csv",
+      "bytes": 429862,
+      "sha256": "e0185a8ba7e197e740fd3c528dace224c602caf17d4e5d212c0056f4885080ea"
+    },
+    {
+      "path": "PB-P28/historical_labeled.mp4",
+      "source": "videos_oldnetworkIntel/PB_T2.6_1_1_P28_RotatingBeam_3_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle7_175000_labeled.mp4",
+      "bytes": 1276974,
+      "sha256": "399dfa401146769dc3fc29190caa1eef2aceb18035716a9b21bdc7a902ee5535"
+    },
+    {
+      "path": "PB-P28/shuffle9_labeled.mp4",
+      "source": "verification-run/PB_T2.6_1_1_P28_RotatingBeam_3_cropped 2DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000_labeled.mp4",
+      "bytes": 4971406,
+      "sha256": "63d05f7dd4115a9135a7f8f7cced272032bf6b00c6fcd7dce33a433fdedb09b8"
+    },
+    {
+      "path": "PB-Trial2/raw.mp4",
+      "source": "videos_newnetworkARM/PB_T3_1_1_BL_RB_Trial2_29.974845670446147_crop.mp4",
+      "bytes": 3990238,
+      "sha256": "c24c008c801da8c58141ff521fba2e3a9d6443957698c7874e3a80d2bd487c66"
+    },
+    {
+      "path": "PB-Trial2/historical.h5",
+      "source": "videos_oldnetworkIntel/PB_T3_1_1_BL_RB_Trial2_29.974845670446147_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle8_200000.h5",
+      "bytes": 217723,
+      "sha256": "e5b3bfe0e95a08be49cc44a155a4fd4d13bdcbcad17a912ccd7b1bf29b3e3177"
+    },
+    {
+      "path": "PB-Trial2/shuffle9.h5",
+      "source": "verification-run/PB_T3_1_1_BL_RB_Trial2_29.974845670446147_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 93744,
+      "sha256": "bc3490f6834503ea30030e6a0e91291675f465affbfc36fec1e06cb30f3b5d56"
+    },
+    {
+      "path": "PB-Trial2/shuffle9.csv",
+      "source": "verification-run/PB_T3_1_1_BL_RB_Trial2_29.974845670446147_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.csv",
+      "bytes": 201422,
+      "sha256": "11890219740fefdbe097452685f3c070e46d0b3940fd99636b3d4bfc8426273c"
+    },
+    {
+      "path": "PB-Trial2/historical_labeled.mp4",
+      "source": "videos_oldnetworkIntel/PB_T3_1_1_BL_RB_Trial2_29.974845670446147_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle8_200000_labeled.mp4",
+      "bytes": 3939488,
+      "sha256": "22e41c1cdb94710d22feb4f1650c5b6b11b070ec5bbaed1b24879aed2a7b27f0"
+    },
+    {
+      "path": "PB-Trial2/shuffle9_labeled.mp4",
+      "source": "verification-run/PB_T3_1_1_BL_RB_Trial2_29.974845670446147_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000_labeled.mp4",
+      "bytes": 3908065,
+      "sha256": "61eb6fe8a2649564a93572f83d7d14d3a8b4054441cb4a699b9f46ff9a7576c2"
+    },
+    {
+      "path": "PB-P56/raw.mp4",
+      "source": "videos_newnetworkARM/PB_T3_26_1_P56_RotatingBeam_4_cropped.mp4",
+      "bytes": 923246,
+      "sha256": "4f58746ed37d9e329a05fbe0247c2d0b895576f66ef2268c374303da904d66c9"
+    },
+    {
+      "path": "PB-P56/historical.h5",
+      "source": "videos_oldnetworkIntel/PB_T3_26_1_P56_RotatingBeam_4_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle7_175000.h5",
+      "bytes": 217722,
+      "sha256": "40f09f3c743defdd0969e3c322b2f9af79771171a307cfed9d19ec077fd02ea0"
+    },
+    {
+      "path": "PB-P56/shuffle9.h5",
+      "source": "verification-run/PB_T3_26_1_P56_RotatingBeam_4_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 106960,
+      "sha256": "67f81dfef916ff59da14c95240b5d35191c1f3a7ab352383ad1665d0818e43c1"
+    },
+    {
+      "path": "PB-P56/shuffle9.csv",
+      "source": "verification-run/PB_T3_26_1_P56_RotatingBeam_4_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.csv",
+      "bytes": 232558,
+      "sha256": "a16661e7a1bd98825e1c952db43edd9b67f44712e2aa3c1ee85714bbd598f4c8"
+    },
+    {
+      "path": "PB-P56/shuffle9_labeled.mp4",
+      "source": "verification-run/PB_T3_26_1_P56_RotatingBeam_4_croppedDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000_labeled.mp4",
+      "bytes": 2625459,
+      "sha256": "89f2d6d3e004d4bf9a44058eef1c6725272082c65b203bbeadc5a89b04886043"
+    },
+    {
+      "path": "verification/tensorflow/PB1.h5",
+      "source": "verification-run/clip-1DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 86573,
+      "sha256": "62a0c9c93025ce3b91b6c3def3214aff0838f8bd8acee8809fea5e0a3d59c4ed"
+    },
+    {
+      "path": "verification/tensorflow/PB2.h5",
+      "source": "verification-run/clip-2DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 86573,
+      "sha256": "6a2fb2dbf7577a4bcf5053dd99623cdad94094911a42c56bbb37a0217daeaebb"
+    },
+    {
+      "path": "verification/tensorflow/PB-Trial1.h5",
+      "source": "verification-run/clip-3DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 86577,
+      "sha256": "44d6bb5d2e5172b6a1ee26263c78cb6ec89497422e30cae40b5e48b95087d5d6"
+    },
+    {
+      "path": "verification/tensorflow/SR-P7.h5",
+      "source": "verification-run/clip-4DLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 86573,
+      "sha256": "28afcce8516e8f1255eeba49d8dd3fdcd7d1b4ae72468f6e9239c73712269c03"
+    },
+    {
+      "path": "verification/tensorflow/SP.h5",
+      "source": "verification-run/SP_T1.2.2_1_1_P3_RB_4_cropDLC_resnet50_RotatingBeam3.1Jul12shuffle9_150000.h5",
+      "bytes": 217722,
+      "sha256": "62797a544ba2b002ccb61b31e46b6fd58a588401103b85347614197e944664a6"
+    },
+    {
+      "path": "verification/historical-vs9-per-landmark.csv",
+      "source": "verification-run/historical-vs9-per-landmark.csv",
+      "bytes": 18718,
+      "sha256": "94d1eb22db777ebe2198d5eea65bde005905b87a9f8f63f72a1338e0580812b2"
+    },
+    {
+      "path": "verification/landmark-confidence-coverage.csv",
+      "source": "verification-run/landmark-confidence-coverage.csv",
+      "bytes": 26666,
+      "sha256": "367453301892e534255a8b518d8cf80527ea00204ff18adc248d15c6efeba57b"
+    },
+    {
+      "path": "verification/worst-disagreements.csv",
+      "source": "verification-run/worst-disagreements.csv",
+      "bytes": 27366,
+      "sha256": "db81a5fc5f41ad62215e934f743126b0db1a0b2e2a9c30b27fc980ba7754f027"
+    },
+    {
+      "path": "verification/traversal-sanity-checks.csv",
+      "source": "verification-run/traversal-sanity-checks.csv",
+      "bytes": 2385,
+      "sha256": "6741f0e1c013ebb310812c0bbf2eb3eaff15ae34d1617a1b35011ea1743c9ad0"
+    },
+    {
+      "path": "verification/video-by-video-disagreements.png",
+      "source": "verification-run/video-by-video-disagreements.png",
+      "bytes": 1415520,
+      "sha256": "ea7ad1b5019c2ed8899b6e9762a9a7855eb001a52db3b54979e8bb6c7245e348"
+    }
+  ],
+  "matched_checkpoint_checks": [
+    {
+      "recording": "PB1",
+      "reference": "verification/tensorflow/PB1.h5",
+      "original_frames": [
+        0,
+        34,
+        69,
+        103,
+        138,
+        171,
+        172,
+        199,
+        207,
+        227,
+        228,
+        234,
+        241,
+        276,
+        278,
+        311
+      ],
+      "expected_max_all_coordinate_error_px": 6.145941257574308e-05
+    },
+    {
+      "recording": "PB2",
+      "reference": "verification/tensorflow/PB2.h5",
+      "original_frames": [
+        0,
+        42,
+        70,
+        72,
+        73,
+        76,
+        78,
+        82,
+        85,
+        128,
+        171,
+        214,
+        257,
+        300,
+        343,
+        386
+      ],
+      "expected_max_all_coordinate_error_px": 6.286852003256015e-05
+    },
+    {
+      "recording": "PB-Trial1",
+      "reference": "verification/tensorflow/PB-Trial1.h5",
+      "original_frames": [
+        0,
+        42,
+        85,
+        128,
+        171,
+        214,
+        245,
+        257,
+        268,
+        271,
+        275,
+        276,
+        277,
+        282,
+        300,
+        343,
+        349,
+        353,
+        354,
+        386
+      ],
+      "expected_max_all_coordinate_error_px": 6.330372464321478e-05
+    },
+    {
+      "recording": "SR-P7",
+      "reference": "verification/tensorflow/SR-P7.h5",
+      "original_frames": [
+        0,
+        56,
+        113,
+        168,
+        170,
+        182,
+        221,
+        226,
+        283,
+        338,
+        340,
+        396,
+        453,
+        472,
+        509,
+        510
+      ],
+      "expected_max_all_coordinate_error_px": 8.367643014373216e-05
+    },
+    {
+      "recording": "SP",
+      "reference": "verification/tensorflow/SP.h5",
+      "original_frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372
+      ],
+      "expected_max_all_coordinate_error_px": 6.815144100969371e-05
+    }
+  ]
+}

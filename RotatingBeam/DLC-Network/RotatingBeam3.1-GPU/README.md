@@ -109,6 +109,8 @@ Outputs are DLC-style CSV, HDF5 (`df_with_missing`), optional labeled MP4, and `
 
 ## Quality and video-by-video verification
 
+Download the [eight example recordings, labeled videos and reproducible verification results](../examples/README.md).
+
 User shuffle-9 outputs for PB1, PB2, PB BL Trial1, SP, and SR were compared over **1970 frames / 37430 landmark-frame observations**. All source videos match the historical recordings. CSV/HDF5 and full-prediction exports agree. Historical models vary: PB1/PB2 used shuffle 7, Trial1/SR used shuffle 8, and SP used shuffle 9. Coordinate differences between trained variants are not conversion errors.
 
 Inspected large disagreements generally correct historical reflection/background/wrong-orientation assignments. The previously observed SP snout false detection falls from 300/373 frames with shuffle 7 to **0/373** in its flagged apparatus ROI with shuffle 9. The original shuffled model's behavior is preserved, not artificially filtered to obtain that result.
