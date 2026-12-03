@@ -1,0 +1,49 @@
+{
+  "snapshot": 6200,
+  "scorer": "DLC_Resnet50_CylinderBottomUpJan29shuffle1_snapshot_6200",
+  "pcutoff": 0.6,
+  "radius": 3,
+  "parts": [
+    "hindpaw_left",
+    "ankle_left",
+    "hindpaw_right",
+    "ankle_right",
+    "forepaw_left",
+    "forepaw_right",
+    "snout",
+    "tail_base",
+    "tail_tip",
+    "cyl_top_left",
+    "cyl_top_right",
+    "cyl_top_front",
+    "cyl_top_back",
+    "cyl_bottom_left",
+    "cyl_bottom_right",
+    "cyl_bottom_front",
+    "cyl_bottom_back"
+  ],
+  "start_frame": 30,
+  "end_frame_exclusive": 90,
+  "output_frames": 60,
+  "fps": 30.0,
+  "output_width": 1800,
+  "output_height": 506,
+  "visible_points_per_camera": [
+    621,
+    736
+  ],
+  "input_sha256": {
+    "camera1_video": "3a39daab76a1cf205dbfd7751418a38f89d36a0c4b93701bff4d9f2972bcc40d",
+    "camera2_video": "cf917f09de8a3da8f05138b1ca13cb51e1e7170a06858175eeeb261c391c51e5",
+    "camera1_h5": "1f22adbb81780f0d628708982081aa08a47f53eb103a04142b7f9d0a1f773b16",
+    "camera2_h5": "04ff80c17ae44f5424689d4b101986ba21123c3997e6a1369a993a643f7cc343"
+  },
+  "output_sha256": "f54397660a07a381a743dfd5cabd10d3d223385d90d26fc1a8f9e9a45a3f2329",
+  "inputs_unchanged": true,
+  "temporal_synchronization_verified": false,
+  "unit_tests": {
+    "coordinate_scaling": true,
+    "landmark_colours": true,
+    "likelihood_filtering": true
+  }
+}

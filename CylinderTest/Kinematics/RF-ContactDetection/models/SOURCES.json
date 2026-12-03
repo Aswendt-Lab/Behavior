@@ -1,0 +1,22 @@
+{
+  "model": "CylinderTest RF V4",
+  "snapshot": 6200,
+  "dlc_iteration": 16,
+  "original_model_sha256": "171346a42765fa78b9259bfd885025dcc5c26825d17bb4148fe5a0aafd423e76",
+  "distributed_model_sha256": "97ee8bb6389cdb15a98ba1cc17ce85edd18fc16613dc738d50ee85dcdc71d09f",
+  "model_retrained": false,
+  "training_metadata_removed": true,
+  "scikit_learn": "1.7.2",
+  "original_core_sha256": {
+    "compare_excel_markers_rf_v4.py": "8ed19d6c2fd6f2eaddb6d740ce1a2a4a138869ea309380e357f73ff8ee937226",
+    "compare_roi_pcutoff_6200.py": "31ba425975d14968890bba855e3f1befc56726e336887b93e0f289ec706d3c50",
+    "touch_next_video_6200.py": "b8dd40eb701cf02465ec44bdbf86886a22a177c3a15c2b869ee99933f92543f7",
+    "touch_pipeline_6200_test.py": "87dddb158bf042a8cc1edd15e46d9ec88879350963eae6a3ffd0bffa5cc7ce94"
+  },
+  "distributed_core_sha256": {
+    "compare_excel_markers_rf_v4.py": "360f346a703cc91b2d028b7389f01452866b430c936c0887884b12b3895df3c8",
+    "compare_roi_pcutoff_6200.py": "780127d9f0f0f661a5cd41b8cb14c65fb8bf6477390594f6dd90dff5f73053c8",
+    "touch_next_video_6200.py": "47fe7302bd168ccbcdb89706e1f18e7468c56785eb68bcc20dd3efc5e203a292",
+    "touch_pipeline_6200_test.py": "ea1cd7c24e2dd64389991839fd2f62e81fd1be91c81ad3f448f41a33bb064ae1"
+  }
+}

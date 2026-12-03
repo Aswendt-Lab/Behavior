@@ -1,0 +1,120 @@
+{
+  "snapshot": 6200,
+  "pcutoff": 0.6,
+  "fps": 30.0,
+  "start_frame": 840,
+  "end_frame_exclusive": 900,
+  "event": {
+    "type": "explicit_interval"
+  },
+  "sampled_frames": [
+    847,
+    855,
+    863,
+    872,
+    883,
+    892,
+    899
+  ],
+  "representative_frame": 865,
+  "selected_cameras": [
+    "Camera 1",
+    "Camera 2"
+  ],
+  "camera_quality_scores": {
+    "Camera 1": 10.016666666666667,
+    "Camera 2": 18.041666666666668
+  },
+  "exported_point_rows": 126,
+  "drawn_points": 91,
+  "median_window": 5,
+  "max_outlier_distance": 0.12,
+  "max_segment_length": 0.72,
+  "min_drawn_points": 5,
+  "cylinder_geometry": {
+    "Camera 1": {
+      "left": 37.54664993286133,
+      "right": 667.3856201171875,
+      "top": 65.53904724121094,
+      "bottom": 852.6710815429688,
+      "landmarks": {
+        "cyl_top_front": [
+          436.2554931640625,
+          65.53904724121094
+        ],
+        "cyl_top_left": [
+          263.71409606933594,
+          103.1585922241211
+        ],
+        "cyl_top_back": [
+          491.7852783203125,
+          294.10406494140625
+        ],
+        "cyl_top_right": [
+          667.3856201171875,
+          168.96713256835938
+        ],
+        "cyl_bottom_front": [
+          297.39540100097656,
+          696.2478332519531
+        ],
+        "cyl_bottom_left": [
+          37.54664993286133,
+          751.2015075683594
+        ],
+        "cyl_bottom_back": [
+          363.1957702636719,
+          852.6710815429688
+        ],
+        "cyl_bottom_right": [
+          612.0947265625,
+          789.1974487304688
+        ]
+      }
+    },
+    "Camera 2": {
+      "left": 893.47607421875,
+      "right": 1430.00732421875,
+      "top": 52.81142807006836,
+      "bottom": 818.8827514648438,
+      "landmarks": {
+        "cyl_top_front": [
+          1166.4222412109375,
+          52.81142807006836
+        ],
+        "cyl_top_left": [
+          960.1337280273438,
+          123.28279876708984
+        ],
+        "cyl_top_back": [
+          1172.2093505859375,
+          270.9533996582031
+        ],
+        "cyl_top_right": [
+          1357.950439453125,
+          117.14057159423828
+        ],
+        "cyl_bottom_front": [
+          1170.2389526367188,
+          678.5156555175781
+        ],
+        "cyl_bottom_left": [
+          893.47607421875,
+          737.2122802734375
+        ],
+        "cyl_bottom_back": [
+          1159.2694091796875,
+          818.8827514648438
+        ],
+        "cyl_bottom_right": [
+          1430.00732421875,
+          748.249267578125
+        ]
+      }
+    }
+  },
+  "inputs_unchanged": true,
+  "temporal_synchronization_verified": false,
+  "three_dimensional_reconstruction": false,
+  "schematic_virtual_joints": true
+}

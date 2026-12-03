@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DLC Visibility Review</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #171717;
+    color: white;
+    margin: 20px;
+    text-align: center;
+}
+
+img {
+    max-width: 90vw;
+    max-height: 65vh;
+    object-fit: contain;
+}
+
+button {
+    padding: 14px 24px;
+    margin: 5px;
+    font-size: 16px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.visible {
+    background: #4C5BEA;
+    color: white;
+}
+
+.invisible {
+    background: #E64B2E;
+    color: white;
+}
+
+.unclear {
+    background: #AAAAAA;
+}
+
+#landmark {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+#status {
+    color: #BBBBBB;
+    margin: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>DeepLabCut – Additional Visibility Review</h2>
+
+<h3 id="rater"></h3>
+<div id="progress"></div>
+<div id="landmark"></div>
+<div id="frame"></div>
+
+<p>
+    <img id="image">
+</p>
+
+<div>
+    <button class="visible"
+        onclick="rate('visible')">
+        1 – Visible
+    </button>
+
+    <button class="invisible"
+        onclick="rate('not_visible')">
+        2 – Not visible
+    </button>
+
+    <button class="unclear"
+        onclick="rate('unclear')">
+        3 – Unclear
+    </button>
+</div>
+
+<div id="status"></div>
+
+<button onclick="move(-1)">Previous</button>
+<button onclick="move(1)">Next</button>
+<button onclick="save()">Export CSV</button>
+
+<script>
+
+const items = __ITEMS__;
+const rater = "__RATER__";
+
+let index = 0;
+let ratings = {};
+
+function show() {
+
+    const item = items[index];
+
+    document.getElementById("rater")
+        .textContent = rater;
+
+    document.getElementById("progress")
+        .textContent =
+        `${index + 1} / ${items.length} | ` +
+        `${Object.keys(ratings).length} completed`;
+
+    document.getElementById("landmark")
+        .textContent = item.landmark;
+
+    document.getElementById("frame")
+        .textContent = item.frame;
+
+    document.getElementById("image")
+        .src = item.image;
+
+    document.getElementById("status")
+        .textContent =
+        "Current rating: " +
+        (ratings[item.id] || "Not rated");
+}
+
+function rate(value) {
+
+    ratings[items[index].id] = value;
+
+    if (index < items.length - 1) {
+        index++;
+    }
+
+    show();
+}
+
+function move(step) {
+
+    index = Math.max(
+        0,
+        Math.min(items.length - 1, index + step)
+    );
+
+    show();
+}
+
+function save() {
+
+    if (Object.keys(ratings).length !== items.length) {
+
+        alert(
+            "Please complete all observations first."
+        );
+
+        return;
+    }
+
+    let rows = [
+        "review_id,frame_id,landmark,visibility"
+    ];
+
+    for (const item of items) {
+
+        rows.push([
+            item.id,
+            item.frame,
+            item.landmark,
+            ratings[item.id] || ""
+        ].join(","));
+    }
+
+    const blob = new Blob(
+        [rows.join("\n")],
+        {type: "text/csv"}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "visibility_" + rater + ".csv";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "1") rate("visible");
+    if (event.key === "2") rate("not_visible");
+    if (event.key === "3") rate("unclear");
+
+    if (event.key === "ArrowLeft") move(-1);
+    if (event.key === "ArrowRight") move(1);
+});
+
+show();
+
+</script>
+</body>
+</html>

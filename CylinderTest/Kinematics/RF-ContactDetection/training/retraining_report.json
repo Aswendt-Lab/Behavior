@@ -1,0 +1,14 @@
+{
+  "tree_comparison": {
+    "left": {
+      "identical_trees": 600,
+      "total_trees": 600
+    },
+    "right": {
+      "identical_trees": 600,
+      "total_trees": 600
+    }
+  },
+  "identical_imputation": true,
+  "passed": true
+}

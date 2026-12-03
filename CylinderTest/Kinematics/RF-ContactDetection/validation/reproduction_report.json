@@ -1,0 +1,11 @@
+{
+  "videos": 58,
+  "manual_markers": 865,
+  "matched": 794,
+  "unmatched": 71,
+  "matching_tolerance_s": 1.0,
+  "identical_historical_tables": 4,
+  "paw_confusion_matrix_identical": true,
+  "temporal_coverage_identical": true,
+  "passed": true
+}
