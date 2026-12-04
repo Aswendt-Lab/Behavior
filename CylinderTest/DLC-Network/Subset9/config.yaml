@@ -1,0 +1,88 @@
+SuperAnimalConversionTables: null
+Task: CylinderBottomUp
+TrainingFraction:
+- 0.9
+alphavalue: 0.7
+batch_size: 8
+bodyparts:
+- hindpaw_left
+- ankle_left
+- hindpaw_right
+- ankle_right
+- forepaw_left
+- forepaw_right
+- snout
+- tail_base
+- tail_tip
+- cyl_top_left
+- cyl_top_right
+- cyl_top_front
+- cyl_top_back
+- cyl_bottom_left
+- cyl_bottom_right
+- cyl_bottom_front
+- cyl_bottom_back
+colormap: rainbow
+corner2move2:
+- 50
+- 50
+cropping: false
+date: Jan29
+default_augmenter: default
+default_net_type: resnet_50
+detector_batch_size: 1
+detector_snapshotindex: -1
+dotsize: 12
+engine: pytorch
+identity: null
+iteration: 16
+move2corner: true
+multianimalproject: false
+numframes2pick: 6
+pcutoff: 0.6
+project_path: .
+scorer: maswendt
+skeleton:
+- - cyl_top_front
+  - cyl_top_left
+- - cyl_top_left
+  - cyl_top_back
+- - cyl_top_back
+  - cyl_top_right
+- - cyl_top_right
+  - cyl_top_front
+- - cyl_bottom_front
+  - cyl_bottom_left
+- - cyl_bottom_left
+  - cyl_bottom_back
+- - cyl_bottom_back
+  - cyl_bottom_right
+- - cyl_bottom_right
+  - cyl_bottom_front
+- - tail_base
+  - tail_tip
+- - snout
+  - forepaw_left
+- - forepaw_left
+  - tail_base
+- - tail_base
+  - ankle_left
+- - ankle_left
+  - hindpaw_left
+- - snout
+  - forepaw_right
+- - forepaw_right
+  - tail_base
+- - tail_base
+  - ankle_right
+- - ankle_right
+  - hindpaw_right
+skeleton_color: '#FF8C00'
+snapshotindex: -1
+start: 0
+stop: 1
+video_sets: {}
+x1: 0
+x2: 640
+y1: 277
+y2: 624

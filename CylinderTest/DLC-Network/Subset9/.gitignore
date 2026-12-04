@@ -1,0 +1,4 @@
+*.pt
+*.pth
+__pycache__/
+!/dlc-models-pytorch/iteration-16/CylinderBottomUpJan29-trainset90shuffle1/train/snapshot-6200.pt

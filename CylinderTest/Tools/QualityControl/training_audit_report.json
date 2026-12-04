@@ -1,0 +1,36 @@
+{
+  "training_audit": {
+    "tested_iterations": [
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "expected_image_counts": [
+      1639,
+      1639,
+      1639,
+      1643,
+      1639
+    ],
+    "image_counts_verified": true,
+    "added_images_verified": 4,
+    "removed_images_verified": 4,
+    "common_annotations_unchanged": true,
+    "checkpoint_inventory_verified": true,
+    "dataset_completeness_verified": true,
+    "technical_test_images_excluded": 4
+  },
+  "audit_results": {
+    "selected_iteration": 20,
+    "dataset_images": 1639,
+    "annotation_folders": 115,
+    "registered_video_names": 0,
+    "missing_dataset_images": 0,
+    "dataset_images_without_folder_annotation": 0,
+    "folder_annotation_images_outside_dataset": 4,
+    "train_test_split_verified": false,
+    "animal_level_independence_verified": false
+  }
+}

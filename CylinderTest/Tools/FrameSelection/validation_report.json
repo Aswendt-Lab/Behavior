@@ -1,0 +1,34 @@
+{
+  "historical_selection_reproduction": {
+    "camera_pairs": 6,
+    "camera_recordings": 12,
+    "historical_frames": 240,
+    "identical_frame_indices": 240,
+    "original_selection_algorithm": true
+  },
+  "portable_rf_v4_selection_test": {
+    "camera_pairs": 1,
+    "available_model_candidates": 1152,
+    "selected_frames_per_camera": 20,
+    "exported_images": 40,
+    "represented_candidate_segments": 20,
+    "selected_tier_1": 20,
+    "rearing_threshold": 0.18,
+    "preferred_gap_seconds": 1.0,
+    "seed": 42
+  },
+  "dlc_validation_integration": {
+    "snapshot": 6200,
+    "pcutoff": 0.5,
+    "original_images_verified": 40,
+    "overlays_verified": 40,
+    "landmarks_per_image": 17,
+    "landmark_observations": 680,
+    "passed": true
+  },
+  "limitations": {
+    "human_confirmed_contacts": false,
+    "independent_camera_synchronization": false,
+    "representative_random_sampling": false
+  }
+}

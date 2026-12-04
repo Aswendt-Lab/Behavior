@@ -1,0 +1,255 @@
+{
+  "purpose": "Technical video quality control verification",
+  "synthetic_tests": [
+    {
+      "test": "healthy_pair",
+      "expected_pass": true,
+      "observed_pass": true,
+      "detected_issues": [],
+      "test_passed": true
+    },
+    {
+      "test": "different_lengths",
+      "expected_pass": false,
+      "observed_pass": false,
+      "detected_issues": [
+        "camera_frame_count_mismatch"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "damaged_video",
+      "expected_pass": false,
+      "observed_pass": false,
+      "detected_issues": [
+        "unhealthy_camera_video"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "identical_cameras",
+      "expected_pass": false,
+      "observed_pass": false,
+      "detected_issues": [
+        "identical_camera_files"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "matching_archive",
+      "expected_pass": true,
+      "observed_pass": true,
+      "detected_issues": [],
+      "test_passed": true
+    },
+    {
+      "test": "different_archive",
+      "expected_pass": false,
+      "observed_pass": false,
+      "detected_issues": [
+        "camera1_source_mismatch"
+      ],
+      "test_passed": true
+    }
+  ],
+  "regression_tests": [
+    {
+      "test": "healthy_pair",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "detected_issues": [],
+      "test_passed": true
+    },
+    {
+      "test": "different_lengths",
+      "expected_returncode": 2,
+      "observed_returncode": 2,
+      "detected_issues": [
+        "camera_frame_count_mismatch"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "damaged_video",
+      "expected_returncode": 2,
+      "observed_returncode": 2,
+      "detected_issues": [
+        "unhealthy_camera_video"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "identical_cameras",
+      "expected_returncode": 2,
+      "observed_returncode": 2,
+      "detected_issues": [
+        "identical_camera_files"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "matching_archive",
+      "expected_returncode": 0,
+      "observed_returncode": 0,
+      "detected_issues": [],
+      "test_passed": true
+    },
+    {
+      "test": "different_archive",
+      "expected_returncode": 2,
+      "observed_returncode": 2,
+      "detected_issues": [
+        "camera1_source_mismatch"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "different_lengths_with_tolerance",
+      "expected_returncode": 2,
+      "observed_returncode": 2,
+      "detected_issues": [
+        "camera_frame_count_mismatch"
+      ],
+      "test_passed": true
+    },
+    {
+      "test": "damaged_video_with_tolerance",
+      "expected_returncode": 2,
+      "observed_returncode": 2,
+      "detected_issues": [
+        "unhealthy_camera_video"
+      ],
+      "test_passed": true
+    }
+  ],
+  "real_video_pair": {
+    "strict_check": {
+      "cameras": {
+        "1": {
+          "exists": true,
+          "healthy": false,
+          "issues": [
+            "declared_decoded_frame_mismatch",
+            "opencv_frame_count_mismatch"
+          ],
+          "bytes": 210650514,
+          "sha256": "3a39daab76a1cf205dbfd7751418a38f89d36a0c4b93701bff4d9f2972bcc40d",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "declared_frames": 10090,
+          "decoded_frames": 10089,
+          "fps": 30.0,
+          "nominal_fps": 30.0,
+          "start_time": 0.0,
+          "duration_s": 336.333333,
+          "opencv_first_frame_ok": true,
+          "opencv_frames": 10090,
+          "opencv_fps": 30.0
+        },
+        "2": {
+          "exists": true,
+          "healthy": false,
+          "issues": [
+            "declared_decoded_frame_mismatch",
+            "opencv_frame_count_mismatch"
+          ],
+          "bytes": 210629512,
+          "sha256": "cf917f09de8a3da8f05138b1ca13cb51e1e7170a06858175eeeb261c391c51e5",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "declared_frames": 10090,
+          "decoded_frames": 10089,
+          "fps": 30.0,
+          "nominal_fps": 30.0,
+          "start_time": 0.0,
+          "duration_s": 336.333333,
+          "opencv_first_frame_ok": true,
+          "opencv_frames": 10090,
+          "opencv_fps": 30.0
+        }
+      },
+      "frame_count_difference": 0,
+      "pair_issues": [
+        "unhealthy_camera_video"
+      ],
+      "technical_checks_passed": false,
+      "temporal_synchronization_verified": false,
+      "files_modified": false
+    },
+    "tolerant_check": {
+      "cameras": {
+        "1": {
+          "exists": true,
+          "healthy": true,
+          "issues": [],
+          "warnings": [
+            "declared_decoded_frame_mismatch_within_tolerance",
+            "opencv_frame_count_mismatch_within_tolerance"
+          ],
+          "bytes": 210650514,
+          "sha256": "3a39daab76a1cf205dbfd7751418a38f89d36a0c4b93701bff4d9f2972bcc40d",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "declared_frames": 10090,
+          "decoded_frames": 10089,
+          "fps": 30.0,
+          "nominal_fps": 30.0,
+          "start_time": 0.0,
+          "duration_s": 336.333333,
+          "opencv_first_frame_ok": true,
+          "opencv_frames": 10090,
+          "opencv_fps": 30.0
+        },
+        "2": {
+          "exists": true,
+          "healthy": true,
+          "issues": [],
+          "warnings": [
+            "declared_decoded_frame_mismatch_within_tolerance",
+            "opencv_frame_count_mismatch_within_tolerance"
+          ],
+          "bytes": 210629512,
+          "sha256": "cf917f09de8a3da8f05138b1ca13cb51e1e7170a06858175eeeb261c391c51e5",
+          "codec": "h264",
+          "width": 1920,
+          "height": 1080,
+          "declared_frames": 10090,
+          "decoded_frames": 10089,
+          "fps": 30.0,
+          "nominal_fps": 30.0,
+          "start_time": 0.0,
+          "duration_s": 336.333333,
+          "opencv_first_frame_ok": true,
+          "opencv_frames": 10090,
+          "opencv_fps": 30.0
+        }
+      },
+      "frame_count_difference": 0,
+      "pair_issues": [],
+      "technical_checks_passed": true,
+      "metadata_frame_tolerance": 1,
+      "metadata_warnings_present": true,
+      "temporal_synchronization_verified": false,
+      "files_modified": false
+    },
+    "full_opencv_decoding": [
+      {
+        "camera": 1,
+        "opencv_declared_frames": 10090,
+        "opencv_decoded_frames": 10089,
+        "dlc_prediction_rows": 10089
+      },
+      {
+        "camera": 2,
+        "opencv_declared_frames": 10090,
+        "opencv_decoded_frames": 10089,
+        "dlc_prediction_rows": 10089
+      }
+    ],
+    "video_hashes_unchanged": true
+  },
+  "temporal_synchronization_verified": false
+}

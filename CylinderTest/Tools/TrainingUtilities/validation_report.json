@@ -1,0 +1,173 @@
+{
+  "full_resume_report": {
+    "source_epoch": 6200,
+    "target_epoch": 6201,
+    "training_images": 1475,
+    "test_images": 164,
+    "model_tensors": 163,
+    "changed_model_tensors": 163,
+    "optimizer_steps_before": [
+      94000.0
+    ],
+    "optimizer_steps_after": [
+      94047.0
+    ],
+    "optimizer_step_increments": [
+      47.0
+    ],
+    "scheduler_epoch_before": 6200,
+    "scheduler_epoch_after": 6201,
+    "source_checkpoint_unchanged": true,
+    "metrics_before": {
+      "metrics/test.rmse": 12.636229890446112,
+      "metrics/test.rmse_pcutoff": 3.260570860745614,
+      "metrics/test.mAP": 96.13929706963934,
+      "metrics/test.mAR": 96.64634146341464
+    },
+    "metrics_after": {
+      "metrics/test.rmse": 12.824607370213187,
+      "metrics/test.rmse_pcutoff": 3.332120611655326,
+      "metrics/test.mAP": 96.10065455424768,
+      "metrics/test.mAR": 96.58536585365853
+    }
+  },
+  "finetune_report": {
+    "source_snapshot": 6200,
+    "initial_training_epoch": 0,
+    "final_training_epoch": 1,
+    "optimizer_steps": [
+      47.0
+    ],
+    "changed_model_tensors": 163,
+    "total_model_tensors": 163,
+    "initial_weights_identical": true,
+    "source_checkpoint_unchanged": true,
+    "learning_rate": 1e-05,
+    "metrics": {
+      "metrics/test.rmse": 13.305416933971575,
+      "metrics/test.rmse_pcutoff": 3.368206769980706,
+      "metrics/test.mAP": 95.89743209165266,
+      "metrics/test.mAR": 96.46341463414633
+    }
+  },
+  "trained_models_inference_report": [
+    {
+      "iteration": 17,
+      "expected_epoch": 6201,
+      "scorer": "DLC_Resnet50_CylinderBottomUpJan29shuffle1_snapshot_best-6201",
+      "frames": 20,
+      "landmarks": 17,
+      "landmark_observations": 340,
+      "finite_likelihood_values": 340,
+      "predictions_shape": [
+        20,
+        51
+      ]
+    },
+    {
+      "iteration": 18,
+      "expected_epoch": 1,
+      "scorer": "DLC_Resnet50_CylinderBottomUpJan29shuffle1_snapshot_best-1",
+      "frames": 20,
+      "landmarks": 17,
+      "landmark_observations": 340,
+      "finite_likelihood_values": 340,
+      "predictions_shape": [
+        20,
+        51
+      ]
+    }
+  ],
+  "iteration_19_preparation": {
+    "source_iteration": 16,
+    "new_iteration": 19,
+    "original_images": 1639,
+    "additional_images": 4,
+    "total_images": 1643,
+    "training_images": 1479,
+    "test_images": 164,
+    "original_split_preserved": true,
+    "new_images_training_only": true,
+    "architecture_preserved": true,
+    "technical_test_only": true,
+    "annotation_sources": [
+      {
+        "annotation_file": "labeled-data/TECHNICAL_TEST_ONLY/CollectedData_maswendt.h5",
+        "sha256": "65e82c3796c664f5fd63e6e4a00c261a3d99f194d30d05e5bfa8d2a4f2a4d442",
+        "images": 4
+      }
+    ]
+  },
+  "iteration_19_training": {
+    "mode": "finetune",
+    "source_epoch": 6200,
+    "starting_epoch": 0,
+    "final_epoch": 1,
+    "checkpoint": "snapshot-best-001.pt",
+    "source_sha256": "f9d402b58d1872163e48653f1188bcc81d33e1eebe53a3e151dea0f6fa14609f",
+    "checkpoint_sha256": "b78c210307583871ba7f660c487e986ab782a6fce29e04bc0d1ae59c509bfb11",
+    "source_checkpoint_unchanged": true,
+    "training_images": 1479,
+    "test_images": 164,
+    "batch_size": 32,
+    "model_tensors": 163,
+    "changed_model_tensors": 163,
+    "optimizer_steps": [
+      47.0
+    ],
+    "metrics": {
+      "metrics/test.rmse": 12.533589431997632,
+      "metrics/test.rmse_pcutoff": 3.11786783548226,
+      "metrics/test.mAP": 96.12801223914404,
+      "metrics/test.mAR": 96.64634146341463
+    },
+    "technical_test_only": true
+  },
+  "iteration_20_preparation": {
+    "source_iteration": 16,
+    "new_iteration": 20,
+    "original_images": 1639,
+    "additional_images": 0,
+    "total_images": 1639,
+    "training_images": 1475,
+    "test_images": 164,
+    "original_split_preserved": true,
+    "new_images_training_only": true,
+    "architecture_preserved": true,
+    "technical_test_only": false,
+    "annotation_sources": []
+  },
+  "iteration_20_training": {
+    "mode": "resume",
+    "source_epoch": 6200,
+    "starting_epoch": 6200,
+    "final_epoch": 6201,
+    "checkpoint": "snapshot-best-6201.pt",
+    "source_sha256": "7a7932bb6fd67e16465fe82a9f531e65ffadff664cc057ad6da135a13767acfb",
+    "checkpoint_sha256": "e17754c4db84e3449182043862bbdc7d92db5ff156df73e7d491fabe8d2f62a4",
+    "source_checkpoint_unchanged": true,
+    "training_images": 1475,
+    "test_images": 164,
+    "batch_size": 32,
+    "model_tensors": 163,
+    "changed_model_tensors": 163,
+    "optimizer_steps": [
+      94047.0
+    ],
+    "metrics": {
+      "metrics/test.rmse": 12.824607370213187,
+      "metrics/test.rmse_pcutoff": 3.332120611655326,
+      "metrics/test.mAP": 96.10065455424768,
+      "metrics/test.mAR": 96.58536585365853
+    },
+    "technical_test_only": false
+  },
+  "resume_metric_reproduction": true,
+  "software": {
+    "deeplabcut_runtime": "3.0.0rc13",
+    "pytorch": "2.11.0+cu130",
+    "gpu": "NVIDIA RTX 6000 Ada Generation"
+  },
+  "purpose": "Technical workflow verification only",
+  "scientific_model_replacement": false
+}

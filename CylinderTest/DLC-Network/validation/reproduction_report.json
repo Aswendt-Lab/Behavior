@@ -1,0 +1,16 @@
+{
+  "snapshot": 6200,
+  "validation_pcutoff": 0.5,
+  "frames": 240,
+  "landmark_positions": 4080,
+  "raters": 2,
+  "ratings": 8160,
+  "additional_visibility_review_items": 25,
+  "visibility_rating_conflicts": 3,
+  "historical_visibility_tables_reproduced": 5,
+  "localization_reproduced": true,
+  "agreement_reproduced": true,
+  "phase1_ac1_categories": 4,
+  "phase2_ac1_categories": 3,
+  "passed": true
+}

@@ -1,0 +1,42 @@
+dataset: .
+dataset_type: multi-animal-imgaug
+num_joints: 17
+all_joints:
+- - 0
+- - 1
+- - 2
+- - 3
+- - 4
+- - 5
+- - 6
+- - 7
+- - 8
+- - 9
+- - 10
+- - 11
+- - 12
+- - 13
+- - 14
+- - 15
+- - 16
+all_joints_names:
+- hindpaw_left
+- ankle_left
+- hindpaw_right
+- ankle_right
+- forepaw_left
+- forepaw_right
+- snout
+- tail_base
+- tail_tip
+- cyl_top_left
+- cyl_top_right
+- cyl_top_front
+- cyl_top_back
+- cyl_bottom_left
+- cyl_bottom_right
+- cyl_bottom_front
+- cyl_bottom_back
+net_type: resnet_50
+global_scale: 1
+scoremap_dir: test

@@ -1,0 +1,18 @@
+{
+  "reference_recordings": 1,
+  "frames": 10089,
+  "columns": 24,
+  "numeric_tolerance": 1e-12,
+  "changed_contact_frames": {
+    "left": 0,
+    "right": 0,
+    "both": 0
+  },
+  "identical_contact_events": 47,
+  "event_class_counts": {
+    "both": 28,
+    "left": 16,
+    "right": 3
+  },
+  "passed": true
+}

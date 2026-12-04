@@ -1,0 +1,43 @@
+{
+  "synthetic_test": {
+    "uncertain_candidates": 2,
+    "jump_candidates": 4,
+    "selected_uncertain": 2,
+    "selected_jump": 2,
+    "exported_images": 4,
+    "passed": true
+  },
+  "data_leakage_checks": {
+    "held_out_video_rejected": true,
+    "animal_overlap_rejected": true,
+    "recording_overlap_rejected": true,
+    "identical_video_content_rejected": true
+  },
+  "real_data_test": [
+    {
+      "camera": 1,
+      "analyzed_frames": 10089,
+      "uncertain_candidates": 6273,
+      "jump_candidates": 2344,
+      "selected_uncertain": 10,
+      "selected_jump": 10,
+      "unique_selected_frames": 20,
+      "decoding_verified": 20,
+      "training_images_exported": 0
+    },
+    {
+      "camera": 2,
+      "analyzed_frames": 10089,
+      "uncertain_candidates": 7845,
+      "jump_candidates": 2546,
+      "selected_uncertain": 10,
+      "selected_jump": 10,
+      "unique_selected_frames": 20,
+      "decoding_verified": 20,
+      "training_images_exported": 0
+    }
+  ],
+  "selection_policy": "severity_and_temporal_spacing_v1",
+  "historical_kmeans_reproduction": false,
+  "manual_annotation_required": true
+}

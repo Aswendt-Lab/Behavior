@@ -1,0 +1,11 @@
+{
+  "training_frames": 3484,
+  "reconstructed_labels_identical": true,
+  "trees_per_classifier": 600,
+  "disjoint_interval_test": "passed",
+  "overlapping_interval_test": "passed",
+  "uncertain_only_dataset_test": "passed",
+  "unreviewed_interval_gaps_excluded": true,
+  "original_v4_model_modified": false,
+  "passed": true
+}

@@ -1,0 +1,13 @@
+# Reference versions from the validated environment.
+# Install PyTorch separately for the appropriate hardware.
+
+deeplabcut[gui]==3.0.0rc14
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.8.4
+PyYAML==6.0.3
+tables==3.10.1
+joblib==1.5.3
+napari==0.6.6
