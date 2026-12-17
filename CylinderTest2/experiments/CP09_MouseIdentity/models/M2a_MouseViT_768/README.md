@@ -26,7 +26,7 @@ The training configuration records a video threshold of 0.9. The final CP15 comp
 
 The private archive root on the import workstation is `CylinderTest2/local_only/shared`. Within that root, the model directory is `experiments/CP09_MouseIdentity/models/M2a_MouseViT_768`. It includes the original configuration, predictions, annotation table and selected checkpoint under `tb_logs/M2a_MouseViT_768/version_0/checkpoints/`. See the [artifact checksums](../../../../docs/results/checkpoints.sha256).
 
-The template preserves the training parameters with four server paths replaced. For a relocated working copy, replace `<ARCHIVE>` with the experiment archive root, `<DLC_ROOT>` with the original Subset9 project and `<MODEL>` with the full model directory. Provide the empty video directory specified in the template. Preserve the archived configuration and original weights. This checkout does not include the original source images or a complete training environment.
+The template preserves the training parameters with four server paths replaced. For a relocated working copy, replace `<ARCHIVE>` with the experiment archive root, `<DLC_ROOT>` with the original Subset9 project and `<MODEL>` with the full model directory. Provide the empty video directory specified in the template. Preserve the archived configuration and original weights. The [validation set](../../../../validation/README.md) includes all 147 development images. Training images and the complete training environment remain separate.
 
 ## Interpretation
 

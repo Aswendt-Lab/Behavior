@@ -1,6 +1,7 @@
-"""Check the CP15 summary and optionally recompute it from archived predictions."""
+"""Verify CP15 using the bundled validation set or a full experiment archive."""
 import argparse
 import csv
+import hashlib
 import math
 from pathlib import Path
 from statistics import median
@@ -68,6 +69,22 @@ def verify_summary(reference, readme):
     print('All four README rows match the aggregate CSV.')
 
 
+def verify_images(dataset, truth):
+    checksums = {}
+    for line in (dataset / 'images.sha256').read_text().splitlines():
+        digest, name = line.split('  ', 1)
+        if name in checksums:
+            raise ValueError(f'Duplicate checksum for {name}')
+        checksums[name] = digest
+    images = {p.relative_to(dataset).as_posix() for p in (dataset / 'images').glob('*.png')}
+    if len(images) != 147 or images != truth.keys() or images != checksums.keys():
+        raise ValueError('Image files, annotations and checksums must match exactly')
+    for name in sorted(images):
+        if hashlib.sha256((dataset / name).read_bytes()).hexdigest() != checksums[name]:
+            raise ValueError(f'Checksum failed for {name}')
+    print('All 147 images match the annotations and SHA-256 manifest.')
+
+
 def verify(root=None):
     project = Path(__file__).resolve().parents[1]
     report = project / 'docs/results/final_pose_metrics_pcutoff05.csv'
@@ -75,12 +92,18 @@ def verify(root=None):
         reference = {(row['model'], row['paw']): row for row in csv.DictReader(stream)}
     verify_summary(reference, project / 'README.md')
     if root is None:
-        return
-    experiments = root / 'experiments'
-    truth = pose_table(experiments / MODELS['M2a'] / 'CollectedData_C1_train.csv')
+        dataset = project / 'validation'
+        truth = pose_table(dataset / 'annotations.csv')
+        verify_images(dataset, truth)
+    else:
+        experiments = root / 'experiments'
+        truth = pose_table(experiments / MODELS['M2a'] / 'CollectedData_C1_train.csv')
     validation = None
     for model, folder in MODELS.items():
-        pred = pose_table(experiments / folder / 'predictions.csv')
+        if root is None:
+            pred = pose_table(dataset / 'predictions' / f'{model}.csv')
+        else:
+            pred = pose_table(experiments / folder / 'predictions.csv')
         frames = {key for key, row in pred.items() if row['', ''] == 'validation'}
         if pred.keys() != truth.keys() or len(frames) != 147 or (
                 validation is not None and validation != frames):

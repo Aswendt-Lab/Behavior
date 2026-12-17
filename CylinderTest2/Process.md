@@ -25,3 +25,7 @@ The two CP15 comparison MP4s and five PNGs were approved for publication. The se
 All 147 paths in the shared validation partition matched files under the archived A1 labeled-data tree. Each PNG decoded successfully and had a unique SHA-256 digest. There were 145 images at 1920 × 1080 and two at 602 × 832. The private copies preserve the relative paths under `local_only/shared/validation/`. The checksum and dimensions inventory is in `local_only/migration/validation.csv`.
 
 The saved prediction check passed for all four models. No fresh inference was performed.
+
+## CP15 validation release
+
+Published copies use neutral image paths and a generic manual scorer. All 147 PNGs retain their original bytes. The manual table and four prediction tables contain only the shared validation rows. All coordinate, likelihood and split values matched the corresponding archive rows. The bundled and private verification runs reproduced the eight CP15 metric rows.

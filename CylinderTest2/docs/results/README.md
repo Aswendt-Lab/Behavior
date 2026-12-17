@@ -1,6 +1,6 @@
 # CylinderTest2 results
 
-These aggregate CSVs retain the exported values from the lab archive. Per-image predictions and identifiers remain private.
+These aggregate CSVs retain the exported values from the lab archive. The [CP15 validation package](../../validation/README.md) contains the matching prediction rows under neutral image IDs.
 
 | Export | Interpretation |
 |---|---|
@@ -13,10 +13,4 @@ These aggregate CSVs retain the exported values from the lab archive. Per-image 
 | [CP15 final comparison](final_pose_metrics_pcutoff05.csv) | 147 development images, likelihood ≥0.5. The over50 column counts accepted errors above 50 pixels. |
 | [CP15 video coverage](video_detection_coverage.csv) | Fraction of frames with accepted predictions by clip and paw. Detection coverage alone cannot establish contact accuracy. |
 
-To reproduce CP15 from archived CSVs, run the following from CylinderTest2 with Python 3.9 or later.
-
-```bash
-python3 tools/verify_cp15.py local_only/shared
-```
-
-The [verifier](../../tools/verify_cp15.py) checks matching image IDs and the validation partition, then recomputes all numerical fields for each paw. It requires the archived CP09 M2a label table and CP09/CP13 prediction tables. It does not load checkpoints or rerun inference.
+From `CylinderTest2/`, run `python3 tools/verify_cp15.py` with Python 3.9 or later to verify the bundled images and reproduce the CP15 metrics. To check the original experiment archive instead, run `python3 tools/verify_cp15.py local_only/shared`. The [verifier](../../tools/verify_cp15.py) uses saved predictions in both cases.

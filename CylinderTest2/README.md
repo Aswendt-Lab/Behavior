@@ -8,7 +8,7 @@ CylinderTest2 builds on the original [DeepLabCut (DLC) snapshot 6200](../Cylinde
 
 ## Available files
 
-The [M2a model directory](experiments/CP09_MouseIdentity/models/M2a_MouseViT_768/README.md) contains the configuration template, training status and checkpoint identification. The [results](docs/results/README.md) include aggregate exports from the lab archive. The private archive holds trained weights, recording data, predictions and annotation edits. A Git checkout alone cannot run inference.
+The [M2a model directory](experiments/CP09_MouseIdentity/models/M2a_MouseViT_768/README.md) contains the configuration template, training status and checkpoint identification. The [results](docs/results/README.md) include aggregate exports from the lab archive. The [CP15 validation set](validation/README.md) includes the images, manual annotations and saved predictions needed to reproduce the final comparison. Model weights, training images and later annotation edits remain in the private archive.
 
 **Selected pose model: M2a (MightyMouse/MouseViT 768, 17 landmarks).** This is a practical development decision based on shared validation images and two visual reviews, not independently established behavioral superiority.
 
@@ -16,15 +16,17 @@ The [M2a model directory](experiments/CP09_MouseIdentity/models/M2a_MouseViT_768
 
 ## Checking the results
 
-Run these commands from `CylinderTest2/` with Python 3.9 or later.
+Run the [validation script](tools/verify_cp15.py) from `CylinderTest2/` with Python 3.9 or later. It uses only the standard library.
 
-| Check | Command or location | Required files |
-|---|---|---|
-| Check the four CP15 summary rows against the [per-paw CSV](docs/results/final_pose_metrics_pcutoff05.csv) | `python3 tools/verify_cp15.py` | Git files only |
-| Recompute per-paw metrics on the 147 development images | `python3 tools/verify_cp15.py local_only/shared` | Saved predictions and annotation table in the private archive |
-| Review the two videos and five example frames | [Video examples](#video-examples) | [Two MP4s and five PNGs](docs/examples/README.md) |
+```bash
+python3 tools/verify_cp15.py
+```
 
-Neither calculation runs the networks. Repeating inference requires the original unmarked images, model weights and a compatible Lightning Pose environment. The private archive contains all four final checkpoints and the 147 unmarked CP15 validation images under `local_only/shared/validation/labeled-data/`. These images were used for model selection. The example videos already contain prediction overlays.
+The script verifies the SHA-256 checksums of the [147 unmarked PNGs](validation/images/), matches each image to its [manual annotations](validation/annotations.csv) and [four prediction tables](validation/predictions/), and recomputes the [per-paw results](docs/results/final_pose_metrics_pcutoff05.csv). It also checks the pooled results in this README.
+
+The [validation guide](validation/README.md) describes the CSV format and image IDs. These images were used for model selection. The results describe performance on this development split and do not establish accuracy on new animals.
+
+The script uses saved predictions. Running the networks again requires the trained checkpoints and a compatible Lightning Pose environment. For visual review, see the [two comparison videos and five example frames](#video-examples).
 
 ## Experiment history
 
