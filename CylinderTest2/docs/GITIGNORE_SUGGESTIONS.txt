@@ -1,0 +1,17 @@
+# Merge cautiously with existing .gitignore (do not overwrite).
+# Git ignore does not remove already tracked files.
+local_only/
+**/__pycache__/
+*.pyc
+**/.ipynb_checkpoints/
+**/annotations.sqlite3*
+**/*.ckpt
+**/*.pt
+**/*.pth
+**/*.joblib
+**/events.out.tfevents*
+**/context_frames/
+**/crops/
+**/CP16_BehavioralDetection/inference/
+# Raw predictions / original videos / review exports: evaluate actual paths
+# and add exact directory rules. Do not blanket-ignore docs/examples or CSVs.

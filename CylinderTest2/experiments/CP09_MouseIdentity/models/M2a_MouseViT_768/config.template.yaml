@@ -1,0 +1,113 @@
+data:
+  image_resize_dims:
+    height: 768
+    width: 768
+  data_dir: "<DLC_ROOT>"
+  video_dir: "<ARCHIVE>/experiments/C1_LightningPose_supervised/empty_videos"
+  csv_file: "<MODEL>/CollectedData_C1_train.csv"
+  num_keypoints: 17
+  keypoint_names:
+  - hindpaw_left
+  - ankle_left
+  - hindpaw_right
+  - ankle_right
+  - forepaw_left
+  - forepaw_right
+  - snout
+  - tail_base
+  - tail_tip
+  - cyl_top_left
+  - cyl_top_right
+  - cyl_top_front
+  - cyl_top_back
+  - cyl_bottom_left
+  - cyl_bottom_right
+  - cyl_bottom_front
+  - cyl_bottom_back
+  mirrored_column_matches: null
+  columns_for_singleview_pca: null
+training:
+  imgaug: dlc
+  imgaug_hflip: false
+  train_batch_size: 4
+  val_batch_size: 4
+  test_batch_size: 4
+  train_prob: 0.9
+  val_prob: 0.1
+  train_frames: 1
+  num_gpus: 1
+  log_every_n_steps: 10
+  check_val_every_n_epoch: null
+  early_stopping: false
+  early_stop_patience: 3
+  rng_seed_data_pt: 42
+  rng_seed_model_pt: 42
+  optimizer: Adam
+  optimizer_params:
+    learning_rate: 5.0e-05
+  lr_scheduler: multisteplr
+  lr_scheduler_params:
+    multisteplr:
+      milestone_steps:
+      - 12000
+      - 20000
+      - 26000
+      gamma: 0.5
+      milestones:
+      - 37
+      - 61
+      - 79
+  uniform_heatmaps_for_nan_keypoints: true
+  min_steps: 30000
+  max_steps: 30000
+  unfreezing_step: 1500
+  val_check_interval: 500
+  gradient_clip_val: 1.0
+model:
+  losses_to_use: []
+  backbone: vitb_dinov3
+  model_type: heatmap
+  heatmap_loss_type: mse
+  model_name: M2a_MouseViT_768
+  checkpoint: "<ARCHIVE>/experiments/CP09_MouseIdentity/init_weights/mightymouse_base_backbone.safetensors"
+  head: heatmap_cnn_nonlinear
+  backbone_pretrained: false
+  lightning_pose_version: 2.5.0
+dali:
+  base:
+    train:
+      sequence_length: 32
+    predict:
+      sequence_length: 96
+  context:
+    train:
+      batch_size: 16
+    predict:
+      sequence_length: 96
+losses:
+  pca_multiview:
+    log_weight: 11.0
+    components_to_keep: 3
+    epsilon: null
+  pca_singleview:
+    log_weight: 11.0
+    components_to_keep: 0.99
+    epsilon: null
+  temporal:
+    log_weight: 11.0
+    epsilon: 20.0
+    prob_threshold: 0.05
+eval:
+  predict_vids_after_training: false
+  test_videos_directory: ${data.video_dir}
+  save_vids_after_training: false
+  colormap: cool
+  confidence_thresh_for_vid: 0.9
+callbacks:
+  anneal_weight:
+    attr_name: total_unsupervised_importance
+    init_val: 0.0
+    increase_factor: 0.01
+    final_val: 1.0
+    freeze_until_epoch: 60
+creation_datetime: '2026-12-13T11:17:51.867791'

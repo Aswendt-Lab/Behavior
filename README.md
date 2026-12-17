@@ -13,20 +13,24 @@ Behavior/
 │   ├── DLC-Network/
 │   ├── Tools/
 │   └── Kinematics/
+├── CylinderTest2/
+│   ├── docs/
+│   └── tools/
 └── GridWalkTest/
     ├── DLC-Network/
     ├── Tools/
     └── Kinematics/
 ```
 
-Each assay contains folders for its DeepLabCut network (`DLC-Network`), supporting utilities (`Tools`), and kinematic analysis pipelines (`Kinematics`).
+The three original assay directories contain folders for its DeepLabCut network (`DLC-Network`), supporting utilities (`Tools`), and kinematic analysis pipelines (`Kinematics`).
 
 ## Assays
 
 | Assay | Resources |
 | --- | --- |
 | [Rotating Beam](RotatingBeam/README.md) | [DLC project and checkpoint](RotatingBeam/DLC-Network/RotatingBeam3.1/README.md), [illustrated analysis how-to](RotatingBeam/DLC-Network/HOWTO.md), [network validation](RotatingBeam/DLC-Network/README.md), [tools](RotatingBeam/Tools/README.md), [kinematics](RotatingBeam/Kinematics/README.md) |
-| [Cylinder Test](CylinderTest/README.md) | Planned |
+| [Cylinder Test](CylinderTest/README.md) | [Subset9 pose model](CylinderTest/DLC-Network/Subset9/README.md), [Random Forest V4 contact detection](CylinderTest/Kinematics/RF-ContactDetection/README.md) and manual review |
+| [CylinderTest2](CylinderTest2/README.md) | Follow-up to CylinderTest. Includes the [M2a model comparison](CylinderTest2/docs/EXPERIMENT_HISTORY.md), [annotation GUI](CylinderTest2/tools/annotation_gui/README.md) and [behavioral validation plan](CylinderTest2/docs/CP16_PLAN.md). [M2a configuration and checkpoint details](CylinderTest2/experiments/CP09_MouseIdentity/models/M2a_MouseViT_768/README.md). Weights are stored separately. |
 | [Grid Walk Test](GridWalkTest/README.md) | Planned |
 
 ![Rotating beam video with annotated mouse and beam landmarks](RotatingBeam/DLC-Network/images/marked_labels.png)

@@ -1,0 +1,15 @@
+# Private archives, annotation data and generated experiment outputs
+/local_only/
+/experiments/CP14_AnnotationReview/
+/experiments/CP16_BehavioralDetection/inference/
+annotations.sqlite3*
+*.ckpt
+*.pt
+*.pth
+*.joblib
+events.out.tfevents*
+context_frames/
+crops/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
