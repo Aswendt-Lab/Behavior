@@ -1,0 +1,32 @@
+{
+  "B2a": {
+    "n": 22856,
+    "correct": 20197,
+    "left_contact": 76.29,
+    "right_contact": 77.25,
+    "both": 78.06,
+    "none": 93.54
+  },
+  "B2b": {
+    "n": 22856,
+    "correct": 21093,
+    "left_contact": 84.5,
+    "right_contact": 85.37,
+    "both": 85.13,
+    "none": 95.88
+  },
+  "A": {
+    "DLC6200": {
+      "all": 2865,
+      "forepaw": 321,
+      "forepaw_left": 166,
+      "forepaw_right": 155
+    },
+    "M2a": {
+      "all": 3665,
+      "forepaw": 427,
+      "forepaw_left": 214,
+      "forepaw_right": 213
+    }
+  }
+}

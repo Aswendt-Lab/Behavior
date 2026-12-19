@@ -1,6 +1,6 @@
 # CP16 — Behavioral Detection and Validation
 
-**Status: not started successfully.** Initial CP16a preflight recognized seven mandatory RF source pairs but optional 1041 failed exact source_video label matching; manifest not written. Subsequent inline command failed before successful inference. Use standalone launcher after cleanup. It excludes 1041 explicitly until source and label provenance is resolved. No new pose training or annotations authorized.
+**Historical plan.** The first preflight failed on an optional label mismatch. Subsequent aligned inference and CP16c development comparisons completed. See [verified results and scope](thesis_validation.md#cp15-through-cp18a). The early launcher below predates alignment corrections and should not be used for thesis benchmarking.
 
 ## Inputs and provenance
 

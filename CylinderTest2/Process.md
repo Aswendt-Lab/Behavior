@@ -29,3 +29,11 @@ The saved prediction check passed for all four models. No fresh inference was pe
 ## CP15 validation release
 
 Published copies use neutral image paths and a generic manual scorer. All 147 PNGs retain their original bytes. The manual table and four prediction tables contain only the shared validation rows. All coordinate, likelihood and split values matched the corresponding archive rows. The bundled and private verification runs reproduced the eight CP15 metric rows.
+
+## 19 December 2026 · Thesis validation
+
+Read Pietsch draft V2.6 and reproduced the original two-rater and RF event baselines from private records. The registry includes [aggregate findings](docs/thesis_validation.md), [rater and reproduction instructions](experiments/ThesisValidation_M2a/README.md) and a [new partial report](docs/reports/CylinderTest2_Handover_Manual_Validation.pdf). The previous handover PDF was unavailable.
+
+The Linux image-directory CLI rejected PNG directories. A CSV-list API run generated predictions but failed an output check because Lightning Pose appended a split field. After explicitly handling that field, a fresh run produced 240 rows with 51 numeric columns, identical to the earlier numeric output. Human scoring is pending. The 58-camera-pair audit found no corroborated acquisition offsets. No new paired inference, pose training or CP18A work was performed.
+
+The current overlap screen uses the full animal ID in thesis Table 1, replacing an initial overly broad prefix comparison. Private manifests and outcomes remain under `local_only/thesis/`. Only aggregate evidence and code belong on the review branch.

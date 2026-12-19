@@ -2,9 +2,15 @@
 
 [Repository overview](../README.md) · [Original CylinderTest workflow](../CylinderTest/README.md)
 
-**Aswendt Lab | Status: 17 December 2026.** Pose model selection completed; independent behavioral validation pending.
+**Aswendt Lab | Status: 19 December 2026.** Pose model selection completed; independent behavioral validation pending.
 
 CylinderTest2 builds on the original [DeepLabCut (DLC) snapshot 6200](../CylinderTest/DLC-Network/Subset9/README.md) and [Random Forest V4 detector](../CylinderTest/Kinematics/RF-ContactDetection/README.md). The project evaluates alternative pose models for future detection of first wall contact, left, right and simultaneous bilateral contacts, and paw dragging.
+
+## Thesis comparison
+
+[Validation report (PDF)](docs/reports/CylinderTest2_Handover_Manual_Validation.pdf) · [Methods and results](docs/thesis_validation.md) · [Rater instructions](experiments/ThesisValidation_M2a/README.md)
+
+The historical DLC6200 analyses reproduced on 240 images and 58 recordings. **M2a displayed 427/480 forepaw positions**, versus 321/480 for DLC6200. Two new human assessments are needed to measure accuracy. The historical contact detector matched 794/865 markers. New paired-camera scores remain unavailable because acquisition timing could not be verified. No independent subset has been established.
 
 ## Available files
 
@@ -44,7 +50,9 @@ The script uses saved predictions. Running the networks again requires the train
 | CP13 / M4b, M4d, M4c | 40,000-step supervised comparison: 2, 9 and 17 landmarks | All finished; modest localization gains, no consistent visual improvement |
 | CP14 | Local annotation-review GUI; 130 images marked reviewed | Legacy annotation errors found; wrist/digit labeling deferred; no retraining on exports |
 | CP15 | Same 147 validation images plus MN and PB24 continuous clips | M2a selected for CP16 |
-| CP16 | Dual-camera contact detection, RF transfer/retraining, dragging | **Pending**; initial preflight failed on optional 1041 label-name match, no confirmed inference |
+| CP16 | Paired tracking, matched RF refits and manual review | Seven development animals, 22,856 reviewed frames. [Frame results](docs/thesis_validation.md#cp15-through-cp18a) |
+| CP17 | Exploratory identity refinement | Geometry rejected for all seven pairs. Zero corrections applied. |
+| CP18A | Proposed single-camera rearing cycles | First contact and first drag are separate. Pending. |
 
 See [experiment details and provenance](docs/EXPERIMENT_HISTORY.md).
 

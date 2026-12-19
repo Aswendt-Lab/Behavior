@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-19",
+  "status": "Partial. M2a landmark ratings pending. Paired M2a inference blocked by acquisition timing.",
+  "pose": {
+    "python": "3.12.16",
+    "checkpoint": "259ecb18ae7aab31766ebc8380887768014d08ad2c655cb82c6f1c6e2d025823",
+    "config": "d5e1f526a8197efdf629a57d656437c80b597d87b3920790dca6ab3be44b0c18",
+    "cuda": "13.2",
+    "versions": {
+      "lightning-pose": "2.5.0",
+      "torch": "2.15.0",
+      "numpy": "2.2.6",
+      "pandas": "3.1.2"
+    }
+  },
+  "snapshot6200": {
+    "checkpoint_sha256": "7a7932bb6fd67e16465fe82a9f531e65ffadff664cc057ad6da135a13767acfb",
+    "config_sha256": "a436ba0a5450b7444acbb87dcd45f58bd267fedf3a1d672f8b7dcbc4c6c86e15",
+    "model_config_hashes": {
+      "test/pose_cfg.yaml": "0a9da0c0c7f7f83ee2e8f602998685ca195c48e2b92d8690018dc5b6dc287ef0",
+      "train/pytorch_config.yaml": "403301e273b1003178fa7fb3f62675cc11c828d82426ddf7f786465d104a215b"
+    },
+    "dlc_version": "3.0.0rc13"
+  },
+  "rf_original_sha256": "171346a42765fa78b9259bfd885025dcc5c26825d17bb4148fe5a0aafd423e76",
+  "rf_portable_sha256": "97ee8bb6389cdb15a98ba1cc17ce85edd18fc16613dc738d50ee85dcdc71d09f",
+  "development_refits": {
+    "B2b_M2a_all7.joblib": "5b8c4634f56daeff6b9e0dd07d51a10ddd7bf32f98f6ba3ccbd07a147a6d1e94",
+    "B2a_DLC6200_all7.joblib": "db98a47bfd4bb1c15916dc14d12d49f0ceff13d5015856a9a48e286996abdb71"
+  },
+  "sklearn": "1.7.2",
+  "cp16c_source_sha256": "89b870ac3f75278d45ecbe5809152d859b86fa6040d0a8b738da48863701a70a"
+}
