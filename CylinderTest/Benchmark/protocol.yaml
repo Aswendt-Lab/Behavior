@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "cohort": "historical",
+  "images_sha256": "4afe5aac86d898f6f342e6e3802ee9fbe78d93d82b11807f0b498fa5de36c3bc",
+  "labels": [
+    "hindpaw_left",
+    "ankle_left",
+    "hindpaw_right",
+    "ankle_right",
+    "forepaw_left",
+    "forepaw_right",
+    "snout",
+    "tail_base",
+    "tail_tip",
+    "cyl_top_left",
+    "cyl_top_right",
+    "cyl_top_front",
+    "cyl_top_back",
+    "cyl_bottom_left",
+    "cyl_bottom_right",
+    "cyl_bottom_front",
+    "cyl_bottom_back"
+  ],
+  "cutoff": 0.5,
+  "markers_sha256": "aab2311067af3df480031831383df5308a1996ab5fe3ce4bdc9dfee6cdc0dda0",
+  "archived_runs_sha256": "40e198449941c573f966a66cf27d9f5d180be42cd9b2416d3d041bb7ff667bec",
+  "fps": 30,
+  "tolerance_seconds": 1,
+  "min_frames": 3,
+  "max_gap": 2
+}

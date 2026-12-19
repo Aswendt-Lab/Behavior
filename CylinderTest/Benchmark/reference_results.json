@@ -1,0 +1,48 @@
+{
+  "pose": {
+    "protocol_sha256": "25016b0a919057955e5ec54c3a860129cfe5a2462b16cb7c2a99eb007968d4ae",
+    "model": "DLC6200",
+    "benchmark": "pose",
+    "counts": {
+      "observations": 4080,
+      "displayed": 2865,
+      "left": 166,
+      "right": 155
+    },
+    "percent": {
+      "coverage": 66.875,
+      "left_coverage": 69.16666666666667,
+      "right_coverage": 64.58333333333333,
+      "correct_displayed": 96.88473520249221,
+      "combined_localization": 76.80714076675446,
+      "visibility_f1": 88.20014936519792
+    },
+    "predictions_sha256": "a054839b7f321b8a284e590becd545c44accc89076f5bb8a487d6b9b4e8c3fa2"
+  },
+  "contacts": {
+    "protocol_sha256": "25016b0a919057955e5ec54c3a860129cfe5a2462b16cb7c2a99eb007968d4ae",
+    "model": "DLC6200 + RF V4",
+    "benchmark": "contacts",
+    "counts": {
+      "markers": 865,
+      "matched": 794,
+      "correct": 657,
+      "by_class": {
+        "left": 14,
+        "right": 4,
+        "both": 639
+      }
+    },
+    "percent": {
+      "match_rate": 91.79190751445087,
+      "correct_matched": 82.7455919395466,
+      "correct_all": 75.95375722543352,
+      "left_correct_all": 10.9375,
+      "right_correct_all": 8.333333333333334,
+      "both_correct_all": 92.74310595065312
+    },
+    "archived_replay": true,
+    "runs_sha256": "40e198449941c573f966a66cf27d9f5d180be42cd9b2416d3d041bb7ff667bec",
+    "rf_sha256": "171346a42765fa78b9259bfd885025dcc5c26825d17bb4148fe5a0aafd423e76"
+  }
+}

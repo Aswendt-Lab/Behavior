@@ -65,6 +65,7 @@ The Random Forest workflow uses spatial and temporal features derived from both 
 
 | Directory | Description |
 | --- | --- |
+| [Benchmark](Benchmark/) | Frozen reference results and comparisons for new models |
 | [DLC-Network](DLC-Network/) | Pose estimation model, installation, methods and validation |
 | [Kinematics](Kinematics/) | Feature extraction, contact detection and review |
 | [Tools](Tools/) | Supporting analysis and model refinement tools |
@@ -77,6 +78,21 @@ The Random Forest workflow uses spatial and temporal features derived from both 
 | [TrainingUtilities](Tools/TrainingUtilities/) | Training dataset preparation, continuation and fine-tuning |
 | [QualityControl](Tools/QualityControl/) | Video and training dataset checks |
 | [Visualization](Tools/Visualization/) | Landmark videos and 2D posture diagrams |
+
+## Comparing a new model
+
+Use the [historical benchmark](Benchmark/README.md) to compare saved predictions with Subset9 snapshot 6200 and Random Forest V4. The benchmark checks the input cohort and uses the original scoring code.
+
+| Historical endpoint | Reference result |
+| --- | ---: |
+| Forepaw coverage on 240 images | 321/480 (66.88%) |
+| Combined localization, two-rater mean | 76.81% |
+| Contact markers matched across 58 recordings | 794/865 (91.79%) |
+| Correct paw class among matched markers | 657/794 (82.75%) |
+
+Coverage measures how often the model displays a point. Accuracy requires two independent reviews of the new predictions. The archived event replay assumes aligned cameras. Acquisition offsets remain unverified, so new paired comparisons require timing evidence. Neither cohort is certified as an independent holdout.
+
+Run the public checks from this directory with `python3 -m unittest discover -s Benchmark/tests`. The [reference results](Benchmark/reference_results.json) are public. Individual ratings and source recordings remain private.
 
 ## Validation
 
